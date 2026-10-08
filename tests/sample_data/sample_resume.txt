@@ -1,0 +1,27 @@
+Experience
+
+GenAI Intern, MindMatrixED
+- Built an LLM-powered feature for a Kotlin Android healthcare app, generating personalized reminders
+- Prototyped LLM API calls in isolation to validate latency and prompt reliability before integration
+- Worked through the full development cycle of design, implementation, testing, and documentation
+
+Full-Stack Intern, Thaniya Technologies
+- Developed and maintained backend features using Python and SQL
+- Diagnosed and fixed backend defects, tracing issues from bug report to root cause
+- Collaborated with team members to troubleshoot issues and deliver project updates
+
+Projects
+
+AI-Based Traffic Management Simulation (Python, Pygame)
+- Reduced simulated vehicle delay by about 20% by building a dynamic signal-timing simulation
+- Designed scheduling rules including a fairness mechanism and emergency vehicle preemption
+- Built a Q-learning reinforcement learning agent to select signal timing adaptively
+
+Skill-Exchange Platform Backend (JavaScript, Node.js)
+- Built the backend for a swipe-based matching platform using Node.js, Socket.IO, and PostgreSQL
+- Designed rule-based discovery showing nearby and same-college users first
+
+Skills
+Languages: Python, Java, Go, Kotlin, JavaScript, SQL
+Backend: Node.js, Django, REST APIs, PostgreSQL
+AI/ML: Generative AI, LLM integration, NumPy, Pandas, LangChain fundamentals

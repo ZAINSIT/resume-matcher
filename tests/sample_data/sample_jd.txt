@@ -1,0 +1,19 @@
+About this role
+
+We are looking for a Junior AI/GenAI Engineer to join our backend team.
+
+Responsibilities
+- Design, build, and maintain backend services and REST APIs
+- Integrate large language model APIs into production applications
+- Build retrieval-augmented generation pipelines using vector databases
+- Write and maintain unit tests and participate in code review
+- Deploy and monitor cloud infrastructure using AWS or similar
+- Collaborate with cross-functional stakeholders on product requirements
+
+Requirements
+- Experience with Python and at least one backend framework
+- Familiarity with SQL and relational databases
+- Experience integrating third-party or LLM APIs
+- Understanding of vector embeddings and semantic search
+- Experience with Docker and containerized deployment
+- Strong written and verbal communication skills
