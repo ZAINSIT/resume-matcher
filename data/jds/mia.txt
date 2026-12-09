@@ -1,0 +1,18 @@
+Requirements
+
+Algorithmic Excellence: A rock-solid foundation in data structures and core computer science principles (a proven track record in competitive programming is highly preferred)
+Core Language Skills: Practical engineering experience using C or C++
+System Familiarity: A strong conceptual understanding of Linux OS internals and networking
+Global Communication: Fluency in professional English (written and spoken) to seamlessly integrate into our international workspace
+Hands-on exposure to sub-microsecond, ultra-low latency real-time engineering
+Experience with lock-free concurrency paradigms and data containers
+Familiarity with GPU programming via CUDA
+
+Benefits
+
+High-Impact Challenges: Engage with complex technical puzzles featuring instantaneous feedback loops
+An Elite Global Team: Work alongside a welcoming, brilliant community of international professionals
+State-of-the-Art Infrastructure: Gain access to cutting-edge hardware and the latest tech stacks
+Ultimate Flexibility: Work 100% remotely from anywhere on the planet, with open-door access to any of our physical global offices whenever you choose
+Unbeatable Work-Life Balance: Enjoy flexible working hours and a generous 40 days of paid annual leave
+Premium Compensation: A highly competitive salary package tailored to your skills and market standards

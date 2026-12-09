@@ -1,0 +1,179 @@
+"""Tests for the evaluation harness, on a tiny synthetic dataset (TF-IDF methods only)."""
+import csv
+import json
+
+import numpy as np
+import pytest
+
+from experiment import metrics
+from experiment.data import ENCODING, read_labels
+from experiment.methods import bm25, tfidf_cosine, tfidf_cosine_nosyn
+from experiment.prepare_labels import prepare
+from experiment.run_eval import run
+from experiment.split import make_split, verify
+
+RESUME = """- Built REST APIs in Python with Django
+- Deployed services with Docker on AWS
+- Wrote unit tests with pytest for every feature
+- Built an LLM-powered chatbot for customer support
+"""
+
+JDS = {
+    "jd_a": "Requirements\n- Experience building REST APIs\n- Knowledge of Kubernetes clusters\n",
+    "jd_b": "Requirements\n- Strong Python programming skills\n- Experience with Rust systems code\n",
+    "jd_c": "Requirements\n- Containerize services using Docker\n- Design mobile apps in Swift\n",
+    "jd_d": "Requirements\n- Write automated unit tests\n- Manage Oracle database clusters\n",
+    "jd_e": "Requirements\n- Build chatbots with large language models\n- Lead a team of designers\n",
+}
+# Gold labels: first requirement of each JD is covered (with its evidence line), second is a gap.
+GOLD = {"jd_a": ("covered", "0"), "jd_b": ("covered", "0"), "jd_c": ("covered", "1"),
+        "jd_d": ("covered", "2"), "jd_e": ("covered", "3")}
+
+
+def _make_data(tmp_path):
+    (tmp_path / "jds").mkdir()
+    (tmp_path / "resumes").mkdir()
+    for jid, text in JDS.items():
+        (tmp_path / "jds" / f"{jid}.txt").write_text(text, encoding="utf-8")
+    (tmp_path / "resumes" / "me.txt").write_text(RESUME, encoding="utf-8")
+    return tmp_path
+
+
+def _fill_labels(data):
+    path = data / "labels.csv"
+    with open(path, newline="", encoding=ENCODING) as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        if r["req_idx"] == "0":
+            r["label"], r["evidence_lines"] = GOLD[r["jd_id"]]
+        else:
+            r["label"], r["evidence_lines"] = "missing", ""
+    with open(path, "w", newline="", encoding=ENCODING) as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
+@pytest.fixture
+def labelled(tmp_path):
+    data = _make_data(tmp_path)
+    prepare(data)
+    _fill_labels(data)
+    return data
+
+
+def test_prepare_creates_one_row_per_requirement(tmp_path):
+    data = _make_data(tmp_path)
+    stats = prepare(data)
+    assert stats["rows"] == 10 and stats["resume_lines"] == 4
+    assert all(r["label"] == "" for r in read_labels(data))
+
+
+def test_prepare_keeps_existing_labels(labelled):
+    stats = prepare(labelled)
+    assert stats["kept_labels"] == 10
+    assert {r["label"] for r in read_labels(labelled)} == {"covered", "missing"}
+
+
+def test_split_refuses_unfinished_labels(tmp_path):
+    data = _make_data(tmp_path)
+    prepare(data)
+    with pytest.raises(ValueError, match="Finish labelling"):
+        make_split(data)
+
+
+def test_split_is_by_jd_and_deterministic(labelled):
+    s1 = make_split(labelled, seed=1)
+    s2 = make_split(labelled, seed=1, force=True)
+    assert s1 == s2
+    assert not set(s1["dev"]) & set(s1["test"])
+    assert sorted(s1["dev"] + s1["test"]) == sorted(JDS)
+
+
+def test_split_will_not_silently_overwrite(labelled):
+    make_split(labelled)
+    with pytest.raises(FileExistsError):
+        make_split(labelled)
+
+
+def test_verify_detects_changed_test_label(labelled):
+    split = make_split(labelled)
+    assert verify(labelled) == []
+    test_jd = split["test"][0]
+    path = labelled / "labels.csv"
+    text = path.read_text(encoding=ENCODING)
+    first_row = next(l for l in text.splitlines() if l.startswith(f"{test_jd}|me|0"))
+    path.write_text(text.replace(first_row, first_row.replace("covered", "partial")), encoding=ENCODING)
+    assert any("changed" in p for p in verify(labelled))
+
+
+def test_run_eval_writes_report_and_logs_test_runs(labelled, tmp_path):
+    make_split(labelled)
+    out = tmp_path / "results"
+    report = run(labelled, "dev", out, n_boot=50, include_embeddings=False)
+    assert "tfidf_cosine" in report.read_text(encoding="utf-8")
+    run(labelled, "test", out, n_boot=50, include_embeddings=False)
+    assert (out / "TEST_RUNS.md").read_text(encoding="utf-8").count("UTC, commit") == 1
+    assert (out / "private" / "errors_test.csv").exists()
+    # Committed predictions must not contain resume text.
+    preds = (out / "predictions_test.csv").read_text(encoding=ENCODING)
+    assert "Django" not in preds
+
+
+def test_auprc_perfect_and_inverted():
+    y = np.array([True, True, False, False])
+    assert metrics.auprc(y, np.array([0.0, 0.1, 0.8, 0.9])) == pytest.approx(1.0)
+    assert metrics.auprc(y, np.array([0.9, 0.8, 0.1, 0.0])) < 0.6
+
+
+def test_best_threshold_separates_clean_data():
+    y = np.array([True, True, False, False])
+    support = np.array([0.05, 0.1, 0.6, 0.9])
+    t = metrics.best_threshold(y, support)
+    assert metrics.prf(y, support, t)["f1"] == pytest.approx(1.0)
+
+
+def test_cluster_bootstrap_interval_contains_estimate():
+    rng = np.random.default_rng(0)
+    groups = np.repeat(np.arange(10), 5).astype(str)
+    y = rng.random(50) < 0.4
+    s = np.where(y, rng.random(50) * 0.5, 0.3 + rng.random(50) * 0.7)
+    est = metrics.auprc(y, s)
+    lo, hi = metrics.cluster_bootstrap(groups, lambda i: metrics.auprc(y[i], s[i]), n_boot=300)
+    assert lo <= est <= hi
+
+
+def test_evidence_accuracy_ignores_missing_rows():
+    acc = metrics.evidence_accuracy([0, 1, 2], [[0], [3], []], ["covered", "partial", "missing"])
+    assert acc == pytest.approx(0.5)
+
+
+def test_bm25_prefers_line_with_query_terms():
+    m = bm25(["build rest apis"], ["Built REST APIs in Django", "Cooked dinner for friends"])
+    assert m[0, 0] > m[0, 1] == 0
+
+
+def test_synonym_ablation_loses_synonym_match():
+    reqs, lines = ["large language model experience"], ["Built LLM chatbot"]
+    assert tfidf_cosine(reqs, lines)[0, 0] > tfidf_cosine_nosyn(reqs, lines)[0, 0]
+
+
+def test_workbook_round_trip(tmp_path):
+    from openpyxl import load_workbook
+    from experiment.workbook import export, import_
+    data = _make_data(tmp_path)
+    prepare(data)
+    path = export(data)
+    with pytest.raises(FileExistsError):
+        export(data)
+    wb = load_workbook(path)
+    ws = wb["labels"]
+    for row in range(2, ws.max_row + 1):
+        covered = ws.cell(row, 3).value == 0
+        ws.cell(row, 5).value = "covered" if covered else "missing"
+        ws.cell(row, 6).value = 1.0 if covered else None  # Excel-style number
+    wb.save(path)
+    assert import_(data) == []
+    rows = read_labels(data)
+    assert {r["label"] for r in rows} == {"covered", "missing"}
+    assert all(r["evidence_lines"] == "1" for r in rows if r["label"] == "covered")

@@ -1,0 +1,29 @@
+Your tasks:
+
+Owning the voice loop: how the robot hears a command, understands it and responds
+Building platform services and tools that don't need a robot at hand
+Writing tests and module checks so every change is safe
+Helping run scenarios in simulation before the robot goes on site
+Paying down tech debt and polishing quick-and-dirty solutions
+
+Requirements
+
+You write code every day and get to a working result fast; Python is a must
+AI coding assistants are your main tool, not a toy
+Experience with any hardware, or with training ML models / neural networks (robotics is a big plus, not a must)
+Strong remote work habits: you plan your own day, write clearly and stay reachable
+Russian (team language) and English for documentation
+
+Nice to have:
+
+ROS 2, sensors, cameras, lidars, drones, embedded systems
+Voice interfaces, ASR/TTS
+Robot simulators, tests and metrics for ML models
+Being based in the UAE
+
+Benefits
+
+Full-time, fully remote
+Market-rate salary based on experience; paid probation period
+Real robots: an in-person intro to the robots at the start; no site visits needed
+Small team working closely with the CTO

@@ -79,9 +79,11 @@ class TextVectorizer:
     directly - swapping in a different embedding backend later only means
     rewriting this one class."""
 
-    def __init__(self):
+    def __init__(self, normalize_synonyms: bool = True):
+        # normalize_synonyms=False exists for the ablation in EXPERIMENT.md:
+        # it measures how much the hand-written synonym rules actually help.
         self._vectorizer = TfidfVectorizer(
-            preprocessor=normalize,
+            preprocessor=normalize if normalize_synonyms else str.lower,
             stop_words=_STOP_WORDS,
             ngram_range=(1, 2),  # capture two-word technical terms, e.g. "REST APIs"
         )

@@ -1,0 +1,33 @@
+
+Develop code to normalize data from various sources for ingestion and processing in Vanderlande Logistics’ flagship SaaS application.
+Ensure quality assurance for SaaS applications.
+Design and enhance technical solutions for both new and existing customers.
+Document proposed and implemented solutions, ensuring sound design and architecture.
+Provide regular status updates to requestors and key stakeholders.
+Ensure technical project documentation is thorough and up to date.
+Manage the handover process for the Service and Customer Success teams.
+Actively contributes to a collaborative, inclusive, and results-driven team environment.
+Communicate effectively with stakeholders and set clear expectations.
+Collaborate with a geographically dispersed, diverse team to exceed goals and align with strategic objectives.
+Manage a dynamic workload, adjusting priorities and actions in response to evolving business needs and new information.
+
+
+
+Strong analytical, logical thinking, and problem-solving skills.
+Passion for delivering high-quality projects and a commitment to excellence.
+Educational background in software development, computer science, mathematics, or a related field.
+Experience with at least one programming language (e.g., Java or Python).
+Knowledge of SQL, networking, and Unix/Linux is a plus.
+Proficiency in Microsoft Office Suite and other relevant tools; experience with GitLab is advantageous.
+Willingness to learn about airport and baggage handling operations.
+Ability to motivate teams and drive timely project completion.
+Tech-savvy with excellent written, verbal, and analytical communication skills.
+Highly organized with strong attention to detail.
+Skilled in both written and oral communication, with strong interpersonal abilities.
+Capable of conducting research into project-related issues and technologies.
+Experience with Agile and/or Lean management methodologies.
+Familiarity with client/server and web-based applications.
+Fluency in English is required; basic knowledge of German is an advantage.
+Resilient and comfortable with flexible working hours.
+Basic understanding of APIs and data integration tasks.
+Experience in the aviation industry is a plus.

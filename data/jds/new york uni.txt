@@ -1,0 +1,14 @@
+Key Responsibilities
+
+Design, develop, and maintain web-based and AI-powered platforms supporting CIDSAI research projects.
+Collaborate with faculty and postdocs on projects such as: Mathematical Collaboration Platform, Personalized Learning Systems and SmartClass AI Tutors, Health-focused conversational AI and multimodal interfaces, Bias detection and fairness-aware tools for ethical AI.
+Integrate machine learning models, visualization dashboards, and backend services.
+Contribute to data collection, testing, documentation, and dissemination of open-source resources.
+
+Qualifications
+
+Bachelor’s or Master’s degree in Computer Science, Software Engineering, or a related field.
+Strong programming skills.
+Experience with machine learning frameworks and backend systems.
+Familiarity with cloud computing, API integration, data visualization, and database management.
+Ability to work in interdisciplinary research environments bridging theory, applications, and ethics.

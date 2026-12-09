@@ -74,6 +74,25 @@ First real-world run (one real JD, 18 requirements, cosine scoring) exposed:
 
 Regression tests for each failure are in `tests/test_matcher.py`.
 
+## Experiment: TF-IDF vs. embeddings
+
+A pre-registered evaluation of whether sentence embeddings detect gaps better
+than this TF-IDF baseline. Design, hypotheses and labelling rules:
+[`EXPERIMENT.md`](EXPERIMENT.md).
+
+```bash
+pip install -r requirements.txt -r requirements-experiment.txt
+# 1. put job descriptions in data/jds/*.txt and resumes in data/resumes/*.txt
+python -m experiment.prepare_labels      # creates data/labels.csv to fill in
+# 2. label every row (covered / partial / missing + evidence line numbers)
+python -m experiment.split               # makes and hashes the dev/test split
+# 3. commit data/split.json + EXPERIMENT.md, then:
+python -m experiment.run_eval --eval dev
+python -m experiment.run_eval --eval test   # the one-shot, logged run
+```
+
+Resumes, resume lines and error files with resume text are git-ignored.
+
 ## Roadmap
 
 1. **Evaluation set** – hand-label 10-20 real resume/JD requirement pairs as

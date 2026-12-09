@@ -1,0 +1,57 @@
+The role is based in office in Riyadh, Visa, Flights provided. 
+
+Key Responsibilities
+
+
+ Run the day-to-day technical operation and maintenance of The Groves mobile app
+ Monitor app performance, stability and errors, and resolve bugs quickly
+ Coordinate updates, testing and releases on iOS and Android
+ Keep the app current through seasonal changes (new restaurants, events, experiences)
+ Maintain technical documentation of updates, fixes and system changes
+
+
+ Build new features and enhancements for the app
+ Support backend development, databases and API integrations
+ Monitor and fix integrations for ticketing, online payments, restaurant reservations and notifications
+ Integrate the app with third-party platforms and maintain internal dashboards
+
+AI-Assisted Development
+
+ Use AI coding assistants (e.g. GitHub Copilot, Cursor, Claude, ChatGPT) to write, review, test and refactor code faster
+ Explore and build AI-powered features, such as smart recommendations, chatbots for customer support, or automated content.
+
+ Use AI tools to speed up debugging, log analysis and documentation
+ Review AI-generated code carefully for quality, security and accuracy before release
+
+
+ Analyse app data, bookings, ticket sales and user activity using Python and SQL
+ Build automated reports and simple dashboards for management
+
+Operational Support
+
+ Work with operations, marketing, ticketing and restaurant teams on app requirements
+ Investigate customer-reported issues with bookings, tickets, payments and access
+ Coordinate with external developers and technical partners when needed
+
+Requirements
+
+Bachelor's degree or diploma in Computer Science, Software Engineering, IT or a related field
+1 year of hands-on experience in software development or application support
+Proven daily use of AI development tools (e.g. GitHub Copilot, Cursor, Claude, ChatGPT) in real projects
+Has built or contributed to at least one software project using AI tools or AI APIs (please include a link or description)
+Good knowledge of Python and SQL
+Understanding of backend development, REST APIs and databases
+Basic understanding of mobile app architecture (iOS / Android)
+Experience with Git and version control
+Solid debugging, testing and troubleshooting skills
+Good communication in English; Arabic is a strong plus
+
+Nice to Have
+
+ Experience integrating LLM APIs (OpenAI, Anthropic, Gemini) into an application
+ Familiarity with prompt engineering and AI automation tools (e.g. n8n, Zapier, LangChain)
+ Mobile development with Flutter, React Native, Swift or Kotlin
+ Exposure to cloud platforms (OCI, AWS, Azure, Google Cloud) and app deployment
+ Experience with R, Power BI or other data visualisation tools
+ Experience with payment gateways or booking systems
+ Background in hospitality, entertainment or events

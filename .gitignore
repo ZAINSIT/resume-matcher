@@ -5,3 +5,9 @@ __pycache__/
 reports/
 
 my_data/
+
+# Experiment: personal data stays local
+data/resumes/
+data/resume_lines.csv
+results/private/
+data/labels.xlsx

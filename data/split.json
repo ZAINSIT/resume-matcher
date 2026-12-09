@@ -1,0 +1,21 @@
+{
+  "seed": 13,
+  "dev_frac": 0.4,
+  "dev": [
+    "alex staff",
+    "mia",
+    "noon",
+    "revolute",
+    "talabat"
+  ],
+  "test": [
+    "bytedance",
+    "capgemini",
+    "lambdax",
+    "marzam",
+    "new york uni",
+    "sihamco",
+    "vandalande"
+  ],
+  "test_sha256": "56a2f90adfcc59f04b19b06a5a036bcfdb4e8112c67f61674dd9a04f5bd2efb5"
+}
