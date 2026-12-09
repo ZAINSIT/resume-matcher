@@ -80,6 +80,12 @@ A pre-registered evaluation of whether sentence embeddings detect gaps better
 than this TF-IDF baseline. Design, hypotheses and labelling rules:
 [`EXPERIMENT.md`](EXPERIMENT.md).
 
+**Result:** they did not. On 133 hand-labelled test requirements, MiniLM scored
+0.813 gap AUPRC against 0.835 for TF-IDF (Δ −0.022, 95% CI [−0.104, +0.040]).
+TF-IDF misses paraphrases and is too strict; embeddings accept merely related
+lines and are too generous; a 70/30 mix ties the baseline. Details, error
+analysis and a label-noise check are in [`EXPERIMENT.md`](EXPERIMENT.md#results-2026-12-09).
+
 ```bash
 pip install -r requirements.txt -r requirements-experiment.txt
 # 1. put job descriptions in data/jds/*.txt and resumes in data/resumes/*.txt
@@ -89,6 +95,8 @@ python -m experiment.split               # makes and hashes the dev/test split
 # 3. commit data/split.json + EXPERIMENT.md, then:
 python -m experiment.run_eval --eval dev
 python -m experiment.run_eval --eval test   # the one-shot, logged run
+python -m experiment.error_analysis export  # categorise errors by hand, then: import
+python -m experiment.sensitivity            # exploratory label-noise check
 ```
 
 Resumes, resume lines and error files with resume text are git-ignored.

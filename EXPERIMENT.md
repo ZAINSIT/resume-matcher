@@ -110,6 +110,51 @@ Every test error of the baseline and the primary embedding model is categorised
 by hand. Planned categories: synonym, paraphrase, generic word, soft skill,
 exact-term needed, label ambiguity, parser problem, other.
 
+## Results (2026-12-09)
+
+Single pre-registered test run: 7 JDs, 133 requirements, 57% gaps (so a random
+ranking scores about 0.57 AUPRC). Full tables: [`results/results_test.md`](results/results_test.md).
+
+| Hypothesis | Result |
+|---|---|
+| **H1** best embedding (MiniLM, chosen on dev) beats TF-IDF cosine | **Not supported.** 0.813 vs 0.835; Δ −0.022, 95% CI [−0.104, +0.040] |
+| H2 hybrid at least as good as the best single method | Consistent: hybrid 0.840 vs best single 0.836, a tie in practice (Δ vs baseline +0.005, CI [−0.031, +0.028]) |
+| H3 synonym rules help TF-IDF | Not supported: +0.001 without them, CI [−0.012, +0.028] |
+| H4 coverage scoring not better than cosine | Supported: Δ −0.028, CI [−0.063, +0.012] |
+
+BGE-small was the one reliably worse method (Δ −0.086, CI [−0.170, −0.026]),
+on dev and on test.
+
+**How the two methods fail** ([`results/error_analysis_test.md`](results/error_analysis_test.md)).
+Both made 36 errors at their dev-chosen thresholds, but different ones (only 11
+requirements shared):
+
+- TF-IDF is **too strict**: 34 of its 36 errors are false gaps. The main causes
+  were paraphrase (8), the key term being present but not picked up (7), and
+  generic words driving the match (6). In 10 more, TF-IDF found the correct
+  evidence line but scored it under the threshold.
+- MiniLM is **too generous**: 26 of its 36 errors are missed gaps. 9 accepted a
+  merely related line as proof (e.g. a backend tool list for "frontend
+  engineering practices").
+- No error was due to synonyms, consistent with H3: the rules cover what they
+  were written for, and nothing beyond.
+- The secondary evidence accuracy favours the hybrid (63% vs 53% for TF-IDF):
+  it more often points at the right resume line, even though it does not
+  separate gaps from covered requirements better.
+
+**Label noise** (exploratory, [`results/sensitivity_test.md`](results/sensitivity_test.md)).
+On a second look during error analysis, I judged 14 of my own test labels
+debatable; 11 of them were MiniLM "missed gaps", where the resume arguably did
+show the skill. Removing those 14 rows moves MiniLM from −0.022 to +0.005
+against TF-IDF, and the hybrid to +0.028 (CI [−0.021, +0.080]). This check is
+biased (only error rows were re-examined), so it does not overturn H1, but it
+shows the gap between the methods is smaller than one labeller's mistakes.
+
+**Conclusion.** On this data, sentence embeddings did not find resume gaps
+better than TF-IDF. The two fail in opposite directions, a 70/30 TF-IDF/MiniLM
+mix is the best trade-off, and the main limit on any conclusion is the
+labelling itself: one labeller, one resume, 7 test postings.
+
 ## Commitments
 
 - The test split is evaluated once for the pre-registered result. Every test
@@ -120,4 +165,18 @@ exact-term needed, label ambiguity, parser problem, other.
 
 ## Deviations
 
-*(None yet.)*
+1. **Error categories, both directions (2026-12-09, after the test run).** The
+   pre-registration named the categories but not how they apply to each error
+   type. As applied during the hand analysis:
+   - *exact-term needed*: the requirement hinges on one key term or fact. For a
+     missed gap, a merely related line was accepted (Docker for Kubernetes); for a
+     false gap, the resume contains the key term but the method did not pick it up.
+   - *generic word*: the method matched on low-value general words instead of
+     what the requirement is about. For a missed gap, they made an unrelated line
+     look like proof; for a false gap, they drove the match so the real proof was
+     overlooked.
+   - One note was used consistently within *other*: "right line, score below
+     threshold" (the method's best line was one of the labelled evidence lines,
+     but its score fell under the dev-chosen threshold).
+   Labels and categories were not changed by this; only the definitions are written
+   down.

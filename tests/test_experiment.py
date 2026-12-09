@@ -177,3 +177,15 @@ def test_workbook_round_trip(tmp_path):
     rows = read_labels(data)
     assert {r["label"] for r in rows} == {"covered", "missing"}
     assert all(r["evidence_lines"] == "1" for r in rows if r["label"] == "covered")
+
+
+def test_error_summary_counts_by_category():
+    from experiment.error_analysis import summarize
+    errs = [
+        {"method": "tfidf_cosine", "pair_id": "a|me|0", "error": "false gap", "error_category": "synonym"},
+        {"method": "emb_minilm", "pair_id": "a|me|0", "error": "missed gap", "error_category": "exact-term needed"},
+        {"method": "emb_minilm", "pair_id": "b|me|1", "error": "missed gap", "error_category": ""},
+    ]
+    md = summarize(errs, "test")
+    assert "| synonym | false gap | 1 | 0 |" in md
+    assert "(2/3 categorised)" in md and "both methods were wrong: 1" in md
