@@ -1,0 +1,38 @@
+pair_id,label,evidence_lines,notes
+alex staff|zain|0,covered,0; 1; 18; 22,Python shown across job and projects; daily coding as Software Developer
+bytedance|zain|1,partial,7; 8; 22,built web app automating business workflow and deployed AI agent demo; high availability/performance not shown
+bytedance|zain|11,covered,4; 7; 13; 14; 25,"full-stack intern, full web app, schema design, unit/regression tests"
+bytedance|zain|13,covered,18; 19,messy reconciliation problem broken into three stages; independent debugging of nine bugs
+bytedance|zain|2,covered,0; 2; 4; 26; 27,"Python/Node.js backends, REST APIs, data pipelines, BUZZ backend; scalability not explicit"
+bytedance|zain|20,covered,9; 11; 21; 22,self-initiated AI projects turned into usable products
+bytedance|zain|6,partial,0; 15,"B.E. CS 2026 recently completed; eligibility for 2027 campus program not shown, chose weaker"
+capgemini|zain|9,covered,0; 6; 15,"graduated 2026, started first role Nov 2026"
+lambdax|zain|2,covered,20; 30,"eval harness reports results, limitations documented in README, published survey paper"
+marzam|zain|2,covered,7; 8; 14,"built company web app, automated internal workflows, fixed website bugs"
+mia|zain|4,missing,,"only real-time chat backend; nothing on ultra-low latency; unsure partial vs missing, chose weaker"
+new york uni|zain|1,partial,11; 22; 30,"healthcare LLM feature, agent, academic survey paper; no faculty/postdoc collaboration on these project types"
+new york uni|zain|6,covered,2; 3; 24; 25; 26,scikit-learn ML and Node.js/PostgreSQL backends
+revolute|zain|0,missing,,no work with product designers or prototyping shown
+revolute|zain|11,covered,17; 21; 24; 26; 28,multiple GitHub projects
+revolute|zain|14,covered,7; 8; 18; 29,results-driven shown by quantified outcomes; soft skill inferred from achievements
+sihamco|zain|1,partial,14; 19,bug fixing shown; monitoring of performance/stability not shown
+sihamco|zain|17,partial,12; 31,internal team coordination and code reviews only; nothing external
+sihamco|zain|18,covered,0; 15,B.E. Computer Science
+sihamco|zain|19,partial,6; 10; 13,about 9 months total across two internships and current role; short of 1 year
+sihamco|zain|20,covered,3; 9,AI coding assistants used in real job; daily frequency and specific tools not named
+sihamco|zain|22,covered,0; 1; 2; 14; 18,Python throughout; SQL and PostgreSQL schemas
+sihamco|zain|23,covered,2; 14; 26,"REST APIs, PostgreSQL, backend project"
+sihamco|zain|27,partial,30,English writing implied by published paper; communication not stated; no Arabic
+sihamco|zain|30,covered,1; 11; 12,built feature for Kotlin Android app
+sihamco|zain|32,covered,3,Matplotlib and Seaborn are data visualisation tools; no R or Power BI
+sihamco|zain|5,covered,7; 11; 14,built new features in app and web projects
+sihamco|zain|7,partial,11; 18,payments reconciliation and reminder feature; no monitoring of ticketing/payment/reservation integrations
+talabat|zain|3,covered,1; 6; 7; 13; 14,dev experience shown; Go and C# listed in languages
+talabat|zain|7,covered,0; 15,B.E. Computer Science
+vandalande|zain|11,covered,18; 19; 29,analytical problem solving shown in projects
+vandalande|zain|17,missing,,no airport or baggage handling content
+vandalande|zain|19,partial,2; 20; 30,"tech-savvy and written output shown; verbal communication not shown; unsure covered vs partial, chose weaker"
+vandalande|zain|2,partial,7; 8,designed technical solutions for own company; customer-facing work not shown
+vandalande|zain|28,missing,,no aviation industry experience
+vandalande|zain|5,partial,20,only README documentation of one project
+vandalande|zain|7,covered,12; 14; 31,"team leader, Agile with code reviews and sprints; inclusive not explicit"

@@ -1,0 +1,38 @@
+﻿pair_id,jd_id,requirement
+alex staff|zain|0,alex staff,You write code every day and get to a working result fast; Python is a must
+bytedance|zain|1,bytedance,"Build intuitive, high-quality, highly available, and high-performance web applications that simplify complex business workflows and make AI capabilities accessible, understandable, and reliable for users."
+bytedance|zain|11,bytedance,"Solid understanding of software engineering fundamentals, with the ability to design, implement, test, and maintain complete full-stack features."
+bytedance|zain|13,bytedance,"Strong logical thinking, independent problem-solving, and the ability to break down and execute on complex or ambiguous problems."
+bytedance|zain|2,bytedance,"Design, develop, and maintain backend APIs, service logic, data flows, and system integrations using Node.js, Golang, Java, or Python, with attention to maintainability, scalability, performance, and operational stability."
+bytedance|zain|20,bytedance,"A proactive and self-motivated mindset, with strong curiosity about turning emerging AI technologies into practical products."
+bytedance|zain|6,bytedance,"Currently pursuing or recently completed a bachelor’s or master’s degree in Computer Science, Software Engineering, or a related field, and eligible for the 2027 campus hiring program."
+capgemini|zain|9,capgemini,Early-career professionals looking to accelerate their growth
+lambdax|zain|2,lambdax,"Document experiments, model performance, and technical findings for team review"
+marzam|zain|2,marzam,Support website and internal system development and maintenance.
+mia|zain|4,mia,"Hands-on exposure to sub-microsecond, ultra-low latency real-time engineering"
+new york uni|zain|1,new york uni,"Collaborate with faculty and postdocs on projects such as: Mathematical Collaboration Platform, Personalized Learning Systems and SmartClass AI Tutors, Health-focused conversational AI and multimodal interfaces, Bias detection and fairness-aware tools for ethical AI."
+new york uni|zain|6,new york uni,Experience with machine learning frameworks and backend systems.
+revolute|zain|0,revolute,Collaborating with Product Designers on new feature design and prototyping
+revolute|zain|11,revolute,A portfolio of coding projects or open-source contributions
+revolute|zain|14,revolute,"A proactive, ambitious, and results-driven approach"
+sihamco|zain|1,sihamco,"Monitor app performance, stability and errors, and resolve bugs quickly"
+sihamco|zain|17,sihamco,Coordinate with external developers and technical partners when needed
+sihamco|zain|18,sihamco,"Bachelor's degree or diploma in Computer Science, Software Engineering, IT or a related field"
+sihamco|zain|19,sihamco,1 year of hands-on experience in software development or application support
+sihamco|zain|20,sihamco,"Proven daily use of AI development tools (e.g. GitHub Copilot, Cursor, Claude, ChatGPT) in real projects"
+sihamco|zain|22,sihamco,Good knowledge of Python and SQL
+sihamco|zain|23,sihamco,"Understanding of backend development, REST APIs and databases"
+sihamco|zain|27,sihamco,Good communication in English; Arabic is a strong plus
+sihamco|zain|30,sihamco,"Mobile development with Flutter, React Native, Swift or Kotlin"
+sihamco|zain|32,sihamco,"Experience with R, Power BI or other data visualisation tools"
+sihamco|zain|5,sihamco,Build new features and enhancements for the app
+sihamco|zain|7,sihamco,"Monitor and fix integrations for ticketing, online payments, restaurant reservations and notifications"
+talabat|zain|3,talabat,"Good knowledge of foundational software engineering with some software development experience, preferably with .NET, Golang or C# programming languages"
+talabat|zain|7,talabat,Preferred: Bachelor's Degree in Computer Science or other related technical field
+vandalande|zain|11,vandalande,"Strong analytical, logical thinking, and problem-solving skills."
+vandalande|zain|17,vandalande,Willingness to learn about airport and baggage handling operations.
+vandalande|zain|19,vandalande,"Tech-savvy with excellent written, verbal, and analytical communication skills."
+vandalande|zain|2,vandalande,Design and enhance technical solutions for both new and existing customers.
+vandalande|zain|28,vandalande,Experience in the aviation industry is a plus.
+vandalande|zain|5,vandalande,Ensure technical project documentation is thorough and up to date.
+vandalande|zain|7,vandalande,"Actively contributes to a collaborative, inclusive, and results-driven team environment."

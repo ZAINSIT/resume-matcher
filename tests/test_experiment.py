@@ -189,3 +189,21 @@ def test_error_summary_counts_by_category():
     md = summarize(errs, "test")
     assert "| synonym | false gap | 1 | 0 |" in md
     assert "(2/3 categorised)" in md and "both methods were wrong: 1" in md
+
+
+def test_agreement_sample_is_blind_and_kappa_is_perfect_on_copy(labelled, tmp_path, monkeypatch):
+    import experiment.agreement as ag
+    monkeypatch.setattr(ag, "RESULTS", tmp_path / "res")
+    (tmp_path / "res").mkdir()
+    path = ag.sample(labelled, frac=0.4)
+    with open(path, newline="", encoding=ENCODING) as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 4 and "label" not in rows[0]
+    gold = {r["pair_id"]: r for r in read_labels(labelled)}
+    with open(labelled / ag.SECOND, "w", newline="", encoding=ENCODING) as f:
+        w = csv.writer(f)
+        w.writerow(["pair_id", "label", "evidence_lines", "notes"])
+        for r in rows:
+            w.writerow([r["pair_id"], gold[r["pair_id"]]["label"], "", ""])
+    md = ag.score(labelled).read_text(encoding="utf-8")
+    assert "| Raw agreement, 3 labels | 100% |" in md

@@ -150,10 +150,32 @@ against TF-IDF, and the hybrid to +0.028 (CI [−0.021, +0.080]). This check is
 biased (only error rows were re-examined), so it does not overturn H1, but it
 shows the gap between the methods is smaller than one labeller's mistakes.
 
+**Labeller agreement** ([`results/agreement.md`](results/agreement.md); see
+deviation 2). On a random 37 rows, a blind LLM second labeller agreed with me
+on only 35% of labels (Cohen's kappa 0.11; 0.15 for gap vs not gap), which is
+poor. The disagreement is not random: in 22 of the 24 disagreements the second
+labeller was more generous, mostly on
+- soft skills and traits ("strong logical thinking", "proactive", "results-driven"),
+  which I labelled *missing* unless stated outright and it labelled *covered*
+  when projects demonstrate them; and
+- broad duties ("build new features for the app", "support website
+  development"), which it matched to general project experience.
+
+So the rule "judge what the resume *shows*" was not specific enough: whether
+results *show* a trait is exactly where two careful readers split. This is the
+same direction as MiniLM's errors and as most of my *label ambiguity* flags,
+which suggests part of MiniLM's "too generous" errors are a labelling-strictness
+question rather than a model failure. A second labeller that is an LLM may share
+the embeddings' way of judging meaning, so this does not settle who is right.
+
 **Conclusion.** On this data, sentence embeddings did not find resume gaps
-better than TF-IDF. The two fail in opposite directions, a 70/30 TF-IDF/MiniLM
-mix is the best trade-off, and the main limit on any conclusion is the
-labelling itself: one labeller, one resume, 7 test postings.
+better than TF-IDF. The two fail in opposite directions, and a 70/30
+TF-IDF/MiniLM mix is the best trade-off. But the differences between methods
+(about 0.02 AUPRC) are far smaller than the disagreement between labellers, so
+the main limit on any conclusion is the task definition itself: how strictly
+"the resume shows it" should be read, especially for soft skills and broad
+duties. A follow-up should write that rule down precisely, use two human
+labellers, and only then compare methods again.
 
 ## Commitments
 
@@ -180,3 +202,13 @@ labelling itself: one labeller, one resume, 7 test postings.
      but its score fell under the dev-chosen threshold).
    Labels and categories were not changed by this; only the definitions are written
    down.
+2. **Second labeller is an LLM, not a person (2026-12-09, after the test run).**
+   The plan said a second *person* would label a random 20%. No second person
+   was available, so the 37 sampled rows (seed 13) were labelled by a fresh
+   Claude agent that was given only the requirement text, the resume lines and
+   the labelling rules above, in a separate folder, and never saw the first
+   labels or any method's scores. The assistant that helped run the study had
+   already seen labels and errors, so it did not label. An LLM is not a neutral
+   human second opinion: it may itself judge meaning the way embeddings do, so
+   this kappa says how reproducible the labels are under the written rules, not
+   how much two people agree.

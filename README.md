@@ -83,7 +83,9 @@ than this TF-IDF baseline. Design, hypotheses and labelling rules:
 **Result:** they did not. On 133 hand-labelled test requirements, MiniLM scored
 0.813 gap AUPRC against 0.835 for TF-IDF (Δ −0.022, 95% CI [−0.104, +0.040]).
 TF-IDF misses paraphrases and is too strict; embeddings accept merely related
-lines and are too generous; a 70/30 mix ties the baseline. Details, error
+lines and are too generous; a 70/30 mix ties the baseline. A blind second
+labeller agreed with my labels only 35% of the time (kappa 0.11), so how strictly
+"covered" is defined matters more than the choice of method. Details, error
 analysis and a label-noise check are in [`EXPERIMENT.md`](EXPERIMENT.md#results-2026-12-09).
 
 ```bash
