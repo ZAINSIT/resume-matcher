@@ -103,6 +103,20 @@ python -m experiment.sensitivity            # exploratory label-noise check
 
 Resumes, resume lines and error files with resume text are git-ignored.
 
+### v2 (in progress): two human labellers
+
+The next study uses the stricter rules in [GUIDELINES_v2.md](GUIDELINES_v2.md),
+including a fourth label, `n/a`, for requirements no resume can show (location,
+headings, personality). `n/a` rows are left out of the evaluation. Before the
+main labelling, both labellers practise on 20 rows from job descriptions that
+are not in any study:
+
+```bash
+python -m experiment.calibration prepare   # data/calibration: labels_zain.xlsx, labels_colleague.xlsx
+# each labeller fills their own workbook, alone
+python -m experiment.calibration compare   # agreement with and without n/a + every disagreement
+```
+
 ## Roadmap
 
 1. **Evaluation set** – hand-label 10-20 real resume/JD requirement pairs as

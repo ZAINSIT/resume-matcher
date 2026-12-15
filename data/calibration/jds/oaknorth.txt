@@ -1,0 +1,12 @@
+Requirements
+
+ Strong proficiency in Excel and working knowledge of Python and/or VBA — you're comfortable building, not just using. 
+ Hands-on experience with GenAI tools (Claude, ChatGPT or similar) and an intuition for where they add genuine value versus where they don't. 
+ Strong written communication and research skills — you can synthesise complex information into something clear and useful. 
+ A systems mindset: you notice when something is inefficient, think through how to fix it structurally, and follow through independently. 
+
+Nice to Have
+
+ A degree in Computer Science or a related technical field, or equivalent practical experience. 
+ Prior experience building tools, dashboards, or interfaces — whether through internships, coursework, or personal projects. 
+ Familiarity with Notion as a productivity and documentation platform. 

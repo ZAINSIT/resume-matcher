@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .data import load_resumes, parse_evidence, read_labels, resume_lines, write_csv
+from .data import NA, load_resumes, parse_evidence, read_labels, resume_lines, write_csv
 from .methods import EMBEDDING_MODELS, available_methods, hybrid
 from .metrics import (auprc, best_threshold, cluster_bootstrap, evidence_accuracy,
                       gap_labels, paired_delta, prf)
@@ -74,7 +74,10 @@ def run(data_dir: Path, eval_split: str, out_dir: Path, n_boot: int = 2000,
     if problems:
         raise SystemExit("Cannot evaluate:\n  " + "\n  ".join(problems[:20]))
     split = load_split(data_dir)
-    rows = read_labels(data_dir)
+    all_rows = read_labels(data_dir)
+    # n/a rows (v2) cannot be judged from a resume, so no method is scored on them.
+    rows = [r for r in all_rows if r["label"] != NA]
+    n_na = len(all_rows) - len(rows)
     resumes = load_resumes(data_dir)
     methods = available_methods(include_embeddings)
     mats, order = score_all(rows, resumes, methods)
@@ -163,7 +166,7 @@ def run(data_dir: Path, eval_split: str, out_dir: Path, n_boot: int = 2000,
                "error_category", "notes"], err_rows)
 
     report = _report(eval_split, split, rows, eval_rows, results, chosen_alpha, primary_emb,
-                     include_embeddings and not emb_keys, n_boot, _git_state(Path.cwd()))
+                     include_embeddings and not emb_keys, n_boot, _git_state(Path.cwd()), n_na)
     path = out_dir / f"results_{eval_split}.md"
     path.write_text(report, encoding="utf-8")
 
@@ -183,7 +186,7 @@ def _fmt(x, d=3):
 
 
 def _report(split_name, split, rows, eval_rows, results, alphas, primary_emb, emb_missing,
-            n_boot, git):
+            n_boot, git, n_na=0):
     counts = Counter(r["label"] for r in eval_rows)
     title = "TEST (pre-registered)" if split_name == "test" else "DEV (exploration; thresholds in-sample)"
     out = [f"# Results: {title}", "",
@@ -195,6 +198,8 @@ def _report(split_name, split, rows, eval_rows, results, alphas, primary_emb, em
            f"- Labels: {counts.get('covered', 0)} covered, {counts.get('partial', 0)} partial, "
            f"{counts.get('missing', 0)} missing (gap rate {counts.get('missing', 0) / max(1, len(eval_rows)):.0%})",
            f"- Split seed {split['seed']}, test hash `{split['test_sha256'][:16]}…`", ""]
+    if n_na:  # only v2 data has n/a; keeps v1 reports byte-identical
+        out.insert(-2, f"- {n_na} rows labelled n/a (not assessable) were excluded, across both splits")
     if emb_missing:
         out += ["> Embedding models were skipped: `sentence-transformers` is not installed "
                 "(`pip install -r requirements-experiment.txt`).", ""]

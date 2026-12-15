@@ -1,0 +1,24 @@
+Key Responsibilities 
+Develop and maintain scalable backend applications and RESTful APIs for Rupee24's digital lending platform. 
+Work with AWS services such as EC2, S3, RDS, Lambda, IAM, and CloudWatch for application deployment and management. 
+Build and optimize loan application, customer onboarding, eligibility verification, and repayment workflows. 
+Integrate third-party APIs, including KYC, credit bureaus, payment gateways, and banking services. 
+Design and optimize databases to ensure efficient data processing and application performance. 
+Implement secure coding practices, troubleshoot production issues, and maintain application reliability. 
+Collaborate with Product, Risk, and Technology teams to develop new features and improve platform functionality. 
+
+Required Skills & Qualifications 
+2-3 years of hands-on experience in software development, preferably backend development. 
+Strong proficiency in Java, Python, or Node.js and relevant backend frameworks. 
+Practical experience with AWS cloud services, application deployment, and monitoring. 
+Strong understanding of REST APIs, microservices, and third-party integrations. 
+Experience with MySQL, PostgreSQL, or MongoDB and database optimization. 
+Familiarity with Git, CI/CD pipelines, Docker, and debugging tools. 
+Good knowledge of Data Structures, Algorithms, OOP, and secure coding practices. 
+Bachelor's degree in Computer Science, IT, Engineering, or a related field. 
+
+Preferred Qualifications 
+Previous experience in FinTech, NBFC, Banking, or Digital Lending. 
+Experience integrating KYC, credit bureau, payment gateway, or banking APIs. 
+Understanding of AWS-based microservices and serverless architecture. 
+Knowledge of application security and handling sensitive financial data

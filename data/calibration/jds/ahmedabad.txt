@@ -1,0 +1,34 @@
+ Key Responsibilities
+Develop and implement AI/ML-based solutions for real-world applications.
+Work with Large Language Models (LLMs) such as OpenAI, Gemini, and Claude.
+Build and integrate Generative AI applications using APIs and SDKs.
+Develop basic AI agents and agentic workflows.
+Work with Retrieval-Augmented Generation (RAG), embeddings, and vector databases.
+Perform prompt engineering and optimize AI model responses.
+Work with structured and unstructured data.
+Integrate AI capabilities with backend applications and REST APIs.
+Evaluate AI model performance, accuracy, and response quality.
+Debug, test, and optimize AI-powered applications.
+Research emerging AI technologies and implement suitable solutions.
+ Required Technical Skills
+
+Programming
+
+Strong fundamentals in Python.
+Knowledge of JavaScript or TypeScript is an advantage.
+Understanding of APIs, JSON, and backend integration.
+
+AI / Machine Learning
+
+Basic understanding of Machine Learning concepts.
+Familiarity with Generative AI and LLMs.
+Hands-on experience with OpenAI, Gemini, or Claude APIs.
+Understanding of prompt engineering.
+Basic knowledge of NLP and embeddings.
+
+AI Frameworks & Tools
+
+Familiarity with LangChain or LlamaIndex.
+Basic understanding of RAG architecture.
+Exposure to vector databases such as Pinecone, ChromaDB, or pgvector.
+Familiarity with Hugging Face is an advantage.

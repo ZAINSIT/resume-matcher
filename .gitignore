@@ -11,3 +11,10 @@ data/resumes/
 data/resume_lines.csv
 results/private/
 data/labels.xlsx
+
+# Calibration round (v2): workbooks, filled labels and the report quote the resume
+data/calibration/resumes/
+data/calibration/resume_lines.csv
+data/calibration/*.xlsx
+data/calibration/labels_*.csv
+data/calibration/calibration_report.md

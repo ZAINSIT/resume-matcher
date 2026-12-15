@@ -10,12 +10,13 @@ from the blind sample, the resume lines and the rules in EXPERIMENT.md only.
 import argparse
 import csv
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
 from sklearn.metrics import cohen_kappa_score
 
-from experiment.data import ENCODING, LABELS, read_labels, write_csv
+from experiment.data import ENCODING, LABELS, NA, ORDINAL, read_labels, write_csv
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -46,13 +47,13 @@ def score(data_dir: Path = DATA, second_name: str = "an LLM (Claude), run blind"
     first = {r["pair_id"]: r["label"] for r in read_labels(data_dir)}
     ids = [r["pair_id"] for r in _read(data_dir / SAMPLE)]
     second = {r["pair_id"]: r["label"].strip().lower() for r in _read(data_dir / SECOND)}
-    missing = [p for p in ids if second.get(p) not in LABELS]
+    missing = [p for p in ids if second.get(p) not in ORDINAL]
     if missing:
         raise ValueError(f"{len(missing)} sampled rows lack a valid second label, e.g. {missing[:3]}")
     a = [first[p] for p in ids]
     b = [second[p] for p in ids]
-    k3 = cohen_kappa_score(a, b, labels=list(LABELS))
-    kw = cohen_kappa_score(a, b, labels=list(LABELS), weights="linear")  # covered<partial<missing ordering
+    k3 = cohen_kappa_score(a, b, labels=list(ORDINAL))
+    kw = cohen_kappa_score(a, b, labels=list(ORDINAL), weights="linear")  # covered<partial<missing ordering
     gap_a = [x == "missing" for x in a]
     gap_b = [x == "missing" for x in b]
     k2 = cohen_kappa_score(gap_a, gap_b)
@@ -71,15 +72,57 @@ def score(data_dir: Path = DATA, second_name: str = "an LLM (Claude), run blind"
              f"| Raw agreement, gap vs not gap (the task the methods solve) | {agree2:.0%} |",
              f"| Cohen's kappa, gap vs not gap | {k2:.2f} |", "",
              "Confusion (rows = first labeller, columns = second):", "",
-             "| | " + " | ".join(LABELS) + " |", "|---|" + "---|" * len(LABELS)]
-    for la in LABELS:
+             "| | " + " | ".join(ORDINAL) + " |", "|---|" + "---|" * len(ORDINAL)]
+    for la in ORDINAL:
         lines.append(f"| **{la}** | " + " | ".join(
-            str(sum(1 for x, y in zip(a, b) if x == la and y == lb)) for lb in LABELS) + " |")
+            str(sum(1 for x, y in zip(a, b) if x == la and y == lb)) for lb in ORDINAL) + " |")
     lines += ["", "Rough reading of kappa: below 0.4 poor, 0.4 to 0.6 moderate, 0.6 to 0.8 substantial, "
               "above 0.8 near perfect.", ""]
     out = RESULTS / "agreement.md"
     out.write_text("\n".join(lines), encoding="utf-8")
     return out
+
+
+def _kappa(a, b, **kw) -> float:
+    """Cohen's kappa; nan when it is undefined (e.g. both labellers used one label only)."""
+    if not a:
+        return float("nan")
+    with warnings.catch_warnings(), np.errstate(divide="ignore", invalid="ignore"):
+        warnings.simplefilter("ignore")  # sklearn warns, then returns nan: reported as "undefined"
+        return float(cohen_kappa_score(a, b, **kw))
+
+
+def _f(x) -> str:
+    return "undefined" if np.isnan(x) else f"{x:.2f}"
+
+
+def compare_tables(a, b, name_a: str = "A", name_b: str = "B") -> list:
+    """v2 agreement as markdown lines: all rows with n/a as its own label, then only the
+    rows neither labeller marked n/a (the rows the methods are evaluated on)."""
+    if len(a) != len(b):
+        raise ValueError("Both labellers must label the same rows")
+    keep = [i for i in range(len(a)) if a[i] != NA and b[i] != NA]
+    a3, b3 = [a[i] for i in keep], [b[i] for i in keep]
+    ga, gb = [x == "missing" for x in a3], [x == "missing" for x in b3]
+    na_a, na_b = sum(x == NA for x in a), sum(x == NA for x in b)
+    na_both = sum(x == NA and y == NA for x, y in zip(a, b))
+    raw = lambda x, y: f"{np.mean(np.array(x) == np.array(y)):.0%}" if x else "undefined"  # noqa: E731
+    lines = [f"| Measure | Rows | Value |", "|---|---|---|",
+             f"| Raw agreement, 4 labels incl. n/a | {len(a)} | {raw(a, b)} |",
+             f"| Cohen's kappa, 4 labels incl. n/a | {len(a)} | {_f(_kappa(a, b, labels=list(LABELS)))} |",
+             f"| n/a: marked by {name_a} / by {name_b} / by both | {len(a)} | {na_a} / {na_b} / {na_both} |",
+             f"| Raw agreement, 3 labels, n/a rows removed | {len(keep)} | {raw(a3, b3)} |",
+             f"| Cohen's kappa, 3 labels, n/a rows removed | {len(keep)} | "
+             f"{_f(_kappa(a3, b3, labels=list(ORDINAL)))} |",
+             f"| Weighted kappa (linear), n/a rows removed | {len(keep)} | "
+             f"{_f(_kappa(a3, b3, labels=list(ORDINAL), weights='linear'))} |",
+             f"| Cohen's kappa, gap vs not gap, n/a rows removed | {len(keep)} | {_f(_kappa(ga, gb))} |",
+             "", f"Confusion (rows = {name_a}, columns = {name_b}):", "",
+             "| | " + " | ".join(LABELS) + " |", "|---|" + "---|" * len(LABELS)]
+    for la in LABELS:
+        lines.append(f"| **{la}** | " + " | ".join(
+            str(sum(1 for x, y in zip(a, b) if x == la and y == lb)) for lb in LABELS) + " |")
+    return lines
 
 
 def main(argv=None) -> int:

@@ -207,3 +207,80 @@ def test_agreement_sample_is_blind_and_kappa_is_perfect_on_copy(labelled, tmp_pa
             w.writerow([r["pair_id"], gold[r["pair_id"]]["label"], "", ""])
     md = ag.score(labelled).read_text(encoding="utf-8")
     assert "| Raw agreement, 3 labels | 100% |" in md
+
+
+# ---- v2: the n/a label and the calibration round ----
+
+def test_na_label_is_valid_but_takes_no_evidence():
+    from experiment.data import validate_labels
+    row = {"pair_id": "a|me|0", "resume_id": "me", "label": "n/a", "evidence_lines": ""}
+    assert validate_labels([row], {"me": 4}) == []
+    assert "no evidence" in validate_labels([{**row, "evidence_lines": "1"}], {"me": 4})[0]
+
+
+def test_run_eval_excludes_na_rows(labelled, tmp_path):
+    # Add a third, unassessable requirement to every JD and label it n/a.
+    for jid, text in JDS.items():
+        (labelled / "jds" / f"{jid}.txt").write_text(text + "- Must be based in Dubai office\n",
+                                                     encoding="utf-8")
+    prepare(labelled)
+    path = labelled / "labels.csv"
+    with open(path, newline="", encoding=ENCODING) as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        if r["req_idx"] == "2":
+            r["label"] = "n/a"
+    with open(path, "w", newline="", encoding=ENCODING) as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    make_split(labelled)
+    out = tmp_path / "results"
+    report = run(labelled, "test", out, n_boot=50, include_embeddings=False).read_text(encoding="utf-8")
+    assert "5 rows labelled n/a (not assessable) were excluded" in report
+    preds = (out / "predictions_test.csv").read_text(encoding=ENCODING)
+    assert "n/a" not in preds and "|me|2" not in preds
+
+
+def test_v2_agreement_reports_with_and_without_na():
+    from experiment.agreement import compare_tables
+    a = ["covered", "missing", "n/a", "partial", "missing"]
+    b = ["covered", "missing", "covered", "partial", "missing"]
+    md = "\n".join(compare_tables(a, b, "A", "B"))
+    assert "| Raw agreement, 4 labels incl. n/a | 5 | 80% |" in md
+    assert "| n/a: marked by A / by B / by both | 5 | 1 / 0 / 0 |" in md
+    assert "| Raw agreement, 3 labels, n/a rows removed | 4 | 100% |" in md
+    assert "| Cohen's kappa, 3 labels, n/a rows removed | 4 | 1.00 |" in md
+
+
+def test_calibration_prepare_and_compare(tmp_path):
+    from openpyxl import load_workbook
+    from experiment import calibration as cal
+    data = _make_data(tmp_path)
+    s = cal.prepare(data, n=4, labellers=("a", "b"))
+    assert s["all_rows"] == 10 and s["sampled"] == 4
+    assert len(read_labels(data)) == 4 and all(r["label"] == "" for r in read_labels(data))
+    with pytest.raises(FileExistsError):
+        cal.prepare(data, n=4, labellers=("a", "b"))
+    for name, first in (("a", "covered"), ("b", "n/a")):
+        path = data / f"labels_{name}.xlsx"
+        wb = load_workbook(path)
+        ws = wb["labels"]
+        for row in range(2, ws.max_row + 1):
+            ws.cell(row, 5).value = first if row == 2 else "missing"
+            ws.cell(row, 6).value = "1" if row == 2 and first == "covered" else None
+        wb.save(path)
+    report = cal.compare(data, ("a", "b")).read_text(encoding="utf-8")
+    assert "## Disagreements (1)" in report
+    assert "**a: covered**. Evidence: [1] Deployed services with Docker on AWS" in report
+    assert "| n/a: marked by a / by b / by both | 4 | 0 / 1 / 0 |" in report
+
+
+def test_stratified_sample_spreads_over_jds():
+    from experiment.calibration import stratified_sample
+    rows = [{"jd_id": j, "req_idx": i, "pair_id": f"{j}|me|{i}"}
+            for j, n in (("big", 26), ("small", 7), ("mid", 20)) for i in range(n)]
+    pick = stratified_sample(rows, 20, seed=13)
+    count = {j: sum(r["jd_id"] == j for r in pick) for j in ("big", "small", "mid")}
+    assert count == {"big": 10, "small": 3, "mid": 7}
+    assert pick == stratified_sample(rows, 20, seed=13)

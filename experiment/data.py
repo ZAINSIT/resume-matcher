@@ -19,7 +19,12 @@ from typing import Dict, List
 
 from resume_matcher.parser import extract_jd_requirements, split_into_chunks
 
-LABELS = ("covered", "partial", "missing")
+# The three labels of v1, ordered from best to worst support.
+ORDINAL = ("covered", "partial", "missing")
+# v2 adds "n/a": the requirement cannot be judged from any resume (GUIDELINES_v2.md,
+# section 3). n/a rows are dropped before any method is evaluated.
+NA = "n/a"
+LABELS = ORDINAL + (NA,)
 LABEL_COLUMNS = ["pair_id", "jd_id", "resume_id", "req_idx", "requirement",
                  "label", "evidence_lines", "notes"]
 # utf-8-sig so the CSVs open cleanly in Excel and still round-trip in Python.
@@ -51,8 +56,8 @@ def jd_requirements(jd_text: str) -> List[str]:
     return extract_jd_requirements(jd_text)
 
 
-def read_labels(data_dir: Path) -> List[dict]:
-    path = Path(data_dir) / "labels.csv"
+def read_labels(data_dir: Path, filename: str = "labels.csv") -> List[dict]:
+    path = Path(data_dir) / filename
     with open(path, newline="", encoding=ENCODING) as f:
         rows = list(csv.DictReader(f))
     for r in rows:
@@ -93,6 +98,6 @@ def validate_labels(rows: List[dict], resume_line_counts: Dict[str, int]) -> Lis
             problems.append(f"{where}: unknown resume '{r['resume_id']}'")
         elif any(i < 0 or i >= n for i in lines):
             problems.append(f"{where}: evidence line out of range (resume has {n} lines)")
-        if r["label"] == "missing" and lines:
-            problems.append(f"{where}: a 'missing' requirement should have no evidence lines")
+        if r["label"] in ("missing", NA) and lines:
+            problems.append(f"{where}: a '{r['label']}' requirement should have no evidence lines")
     return problems
