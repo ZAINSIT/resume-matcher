@@ -68,7 +68,28 @@ _OTHER_HEADER_RE = re.compile(
 )
 
 
-def extract_jd_requirements(text: str, min_words: int = 3) -> List[str]:
+_HEADING_CONNECTORS = {"&", "/", "-", "and", "of", "for", "the", "to", "in", "or"}
+
+
+def is_heading(line: str, max_words: int = 5) -> bool:
+    """
+    True for a short Title-Case line with no punctuation, such as
+    "AI / Machine Learning", "AI Frameworks & Tools" or
+    "Required Skills & Qualifications": a sub-heading inside a JD, not a
+    requirement. Sentences, lists with commas and anything with a lower-case
+    content word are kept.
+    """
+    line = _clean_line(line)
+    words = line.split()
+    if not words or len(words) > max_words:
+        return False
+    if re.search(r"[.,;:!?()]", line):
+        return False
+    content = [w for w in words if w.lower() not in _HEADING_CONNECTORS]
+    return bool(content) and all(w[0].isupper() for w in content)
+
+
+def extract_jd_requirements(text: str, min_words: int = 3, drop_headings: bool = False) -> List[str]:
     """
     Pull out only the lines that sit under Responsibilities / Requirements /
     Qualifications-style headers, ignoring intro narrative ("We are looking
@@ -76,7 +97,15 @@ def extract_jd_requirements(text: str, min_words: int = 3) -> List[str]:
 
     Falls back to split_into_chunks() if no recognizable headers are found
     (e.g. a JD pasted as a plain list of bullets).
+
+    drop_headings=True also removes sub-headings (see is_heading). It is off by
+    default so the v1 study's frozen rows and indices never change; the v2
+    labelling data turns it on (GUIDELINES_v2.md, changes after calibration).
     """
+    if drop_headings:
+        # Filter after extraction, so section headers the parser relies on
+        # ("Key Responsibilities") still open their sections.
+        return [r for r in extract_jd_requirements(text, min_words) if not is_heading(r)]
     requirements, in_section, found_header = [], False, False
     for raw_line in text.splitlines():
         line = _clean_line(raw_line)

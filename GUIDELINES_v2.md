@@ -1,4 +1,4 @@
-# Labelling guidelines v2 (pre-calibration)
+# Labelling guidelines v2 (frozen 2026-12-20)
 
 **Why v2 exists.** With the v1 rule "judge what the resume *shows*", two labellers
 agreed on only 35% of rows (Cohen's kappa 0.11; see `results/agreement.md`). Almost
@@ -9,7 +9,7 @@ judgement calls with rules that two people can apply the same way.
 **Goal:** given the same requirement and resume, two labellers following this
 document should reach the same label without discussing it.
 
-**Status:** all open decisions made (2026-12-09). Frozen after the calibration round in section 7; any change from calibration is listed at the bottom.
+**Status:** frozen on 2026-12-20 after the calibration round (section 7). The changes it caused are marked *(calibration)* below and listed at the bottom.
 
 ---
 
@@ -50,7 +50,11 @@ Work through these in order and stop at the first rule that applies.
   program", "graduated in 2025, 2026 or 2027" when it depends on dates the
   resume may not show.
 - **Section headings, or lists of interest areas that are not requirements.**
-  E.g. Capgemini's "Areas you can apply for".
+  E.g. Capgemini's "Areas you can apply for". *(calibration)* Short Title-Case
+  sub-headings ("AI / Machine Learning", "AI Frameworks & Tools") are now removed
+  when v2 rows are prepared (`prepare_labels --drop-headings`), because both
+  labellers marked two of them `covered` in calibration. If one still appears,
+  label it `n/a`.
 
 - **General thinking skills**: "strong problem-solving", "analytical skills",
   "logical thinking", "attention to detail", "solid debugging and
@@ -80,6 +84,11 @@ Work through these in order and stop at the first rule that applies.
   PostgreSQL, Gemini for "OpenAI") → `partial`. Exception: if the requirement says
   "or similar" or "e.g.", it is `covered`.
 - **Same broad area, different job** (backend tools for frontend practices) → `missing`.
+- *(calibration)* **A technique described without its name counts as named.** If a
+  line clearly describes the technique, apply the rules above as if the name were
+  there: a retriever whose results an LLM uses to answer *is* RAG. Work that is only
+  related (keyword matching for "embeddings") does not count. Write the reasoning in
+  `notes`.
 
 ### 5.2 Activities and duties ("Build new features for the app", "Document experiments")
 - **Ignore the employer's context.** "For The Groves app" or "for our
@@ -92,6 +101,12 @@ Work through these in order and stop at the first rule that applies.
 - **A domain the requirement names as essential** (payments, ticketing, aviation)
   must appear in the resume for `covered`. Without it → `partial` if the activity
   matches, `missing` if not.
+
+- *(calibration)* **Kinds of data** ("structured and unstructured data",
+  "time-series data"): each kind needs its own line showing work with that kind of
+  data (PostgreSQL schemas → structured; parsing job-posting or resume text →
+  unstructured). Then combine the parts with section 4. Never reason "all data is one
+  of these, so any data work counts".
 
 ### 5.3 Years of experience
 - **Count** roles with dates, **including internships at full length**. Don't
@@ -117,6 +132,7 @@ Use this section only for skills a resume line can *show*. Pure traits are
 | Written communication | a publication, documentation, technical writing or a blog | `missing` |
 | Verbal communication | presentations, talks, client-facing work | `missing` |
 | Stakeholder / client work | contact with clients, users or other teams | `missing` |
+| Research skills *(calibration)* | a publication, or a documented study (method and results written up, e.g. a report or blog post) | `missing` |
 
 - When the requirement **combines several of these** ("written and verbal"), use the
   rule in section 4.
@@ -159,4 +175,20 @@ Use this section only for skills a resume line can *show*. Pure traits are
 
 ## Changes after calibration
 
-*(None yet.)*
+Calibration (2026-12-20): 20 practice rows, Zain and Ihsan, labelled separately.
+Agreement 70%, Cohen's kappa 0.54 (weighted 0.61). Six disagreements: three were
+clear rules applied wrongly (5.1 "understanding of"; 5.1 + 4 for AWS; 4 "and" for
+debugging tools) and needed no change. The other three, plus the two headings both
+labellers marked `covered`, led to these changes:
+
+1. **Headings removed at preparation** (section 3). Known limitation: the filter also
+   removes short Title-Case requirements such as "Fluency in English", which is
+   `n/a` under 5.5 anyway.
+2. **Techniques described without their name count** (5.1). From the RAG row.
+3. **Kinds of data need a line each** (5.2). From "structured and unstructured data".
+4. **Research skills** added to the soft-skill table (5.4). From "written
+   communication and research skills".
+
+Decision: no second calibration round. The rules were frozen after this one, so the
+four changes above were not re-tested before main labelling. Report this as a
+limitation.

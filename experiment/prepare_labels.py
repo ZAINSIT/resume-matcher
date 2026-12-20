@@ -1,7 +1,11 @@
 """
 Build (or refresh) the labelling sheet: one row per (JD requirement, resume).
 
-    python -m experiment.prepare_labels [--data data]
+    python -m experiment.prepare_labels [--data data] [--drop-headings]
+
+--drop-headings removes JD sub-headings ("AI Frameworks & Tools") from the rows.
+Use it for every v2 dataset. Never use it on the v1 data in data/: that would
+change the frozen v1 rows and their indices.
 
 Re-running is safe: labels you've already filled in are kept, matched on
 (jd_id, resume_id, requirement text). No model scores are written anywhere in
@@ -15,7 +19,7 @@ from .data import (ENCODING, LABEL_COLUMNS, jd_requirements, load_jds, load_resu
                    resume_lines, write_csv)
 
 
-def prepare(data_dir: Path) -> dict:
+def prepare(data_dir: Path, drop_headings: bool = False) -> dict:
     data_dir = Path(data_dir)
     jds, resumes = load_jds(data_dir), load_resumes(data_dir)
 
@@ -36,7 +40,7 @@ def prepare(data_dir: Path) -> dict:
 
     rows, kept = [], 0
     for jid, jd_text in jds.items():
-        reqs = jd_requirements(jd_text)
+        reqs = jd_requirements(jd_text, drop_headings=drop_headings)
         if not reqs:
             raise ValueError(f"JD '{jid}' produced no requirements")
         for rid in resumes:
@@ -59,8 +63,10 @@ def prepare(data_dir: Path) -> dict:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="data")
+    ap.add_argument("--drop-headings", action="store_true",
+                    help="remove JD sub-headings (v2 data only, never the v1 data)")
     args = ap.parse_args(argv)
-    s = prepare(Path(args.data))
+    s = prepare(Path(args.data), drop_headings=args.drop_headings)
     print(f"{s['jds']} JDs x {s['resumes']} resumes -> {s['rows']} rows in {args.data}/labels.csv")
     print(f"Kept {s['kept_labels']} existing labels.")
     if s["dropped_labels"]:

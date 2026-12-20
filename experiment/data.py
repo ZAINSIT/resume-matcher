@@ -52,8 +52,9 @@ def resume_lines(resume_text: str) -> List[str]:
     return split_into_chunks(resume_text)
 
 
-def jd_requirements(jd_text: str) -> List[str]:
-    return extract_jd_requirements(jd_text)
+def jd_requirements(jd_text: str, drop_headings: bool = False) -> List[str]:
+    """drop_headings is False for the frozen v1 study and True for v2 data."""
+    return extract_jd_requirements(jd_text, drop_headings=drop_headings)
 
 
 def read_labels(data_dir: Path, filename: str = "labels.csv") -> List[dict]:

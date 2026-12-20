@@ -86,3 +86,38 @@ def test_both_scoring_modes_run(scoring):
 def test_invalid_scoring_raises():
     with pytest.raises(ValueError):
         match_resume_to_jd("- Built REST APIs", "Requirements\n- Develop REST APIs", scoring="bogus")
+
+
+# --- v2: JD sub-headings (GUIDELINES_v2.md, changes after calibration) -------
+from resume_matcher.parser import is_heading
+
+
+@pytest.mark.parametrize("line", [
+    "AI / Machine Learning", "AI Frameworks & Tools", "Required Skills & Qualifications ",
+])
+def test_calibration_headings_are_detected(line):
+    assert is_heading(line)
+
+
+@pytest.mark.parametrize("line", [
+    "Familiarity with LangChain or LlamaIndex.",
+    "Node.js, Golang, Java, or Python",
+    "Work with structured and unstructured data",
+    "Strong proficiency in Java, Python, or Node.js and relevant backend frameworks.",
+])
+def test_requirements_are_not_headings(line):
+    assert not is_heading(line)
+
+
+_HEADING_JD = ("Key Responsibilities\n- Build backend REST APIs\n\nAI Frameworks & Tools\n\n"
+               "- Familiarity with LangChain or LlamaIndex.\nBenefits\n- Free lunch every day")
+
+
+def test_drop_headings_is_off_by_default_so_v1_rows_never_change():
+    assert extract_jd_requirements(_HEADING_JD) == [
+        "Build backend REST APIs", "AI Frameworks & Tools", "Familiarity with LangChain or LlamaIndex."]
+
+
+def test_drop_headings_keeps_section_detection_and_removes_subheadings():
+    assert extract_jd_requirements(_HEADING_JD, drop_headings=True) == [
+        "Build backend REST APIs", "Familiarity with LangChain or LlamaIndex."]
