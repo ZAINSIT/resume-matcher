@@ -69,6 +69,39 @@ def test_prepare_creates_one_row_per_requirement(tmp_path):
     assert all(r["label"] == "" for r in read_labels(data))
 
 
+def _write_pairs(data, pairs):
+    (data / "pairs.csv").write_text(
+        "jd_id,resume_id\n" + "".join(f"{j},{r}\n" for j, r in pairs), encoding=ENCODING)
+
+
+def test_prepare_with_pairs_only_writes_listed_pairs(tmp_path):
+    data = _make_data(tmp_path)
+    (data / "resumes" / "other.txt").write_text(RESUME, encoding="utf-8")
+    _write_pairs(data, [("jd_a", "me"), ("jd_b", "other")])
+    stats = prepare(data)
+    rows = read_labels(data)
+    assert stats["pairs"] == 2 and stats["rows"] == 4
+    assert {(r["jd_id"], r["resume_id"]) for r in rows} == {("jd_a", "me"), ("jd_b", "other")}
+
+
+def test_prepare_without_pairs_uses_every_combination(tmp_path):
+    data = _make_data(tmp_path)
+    (data / "resumes" / "other.txt").write_text(RESUME, encoding="utf-8")
+    assert prepare(data)["pairs"] == 10
+
+
+@pytest.mark.parametrize("pairs, msg", [
+    ([("jd_z", "me")], "unknown jd_id"),
+    ([("jd_a", "nobody")], "unknown resume_id"),
+    ([("jd_a", "me"), ("jd_a", "me")], "duplicate"),
+])
+def test_prepare_rejects_bad_pairs(tmp_path, pairs, msg):
+    data = _make_data(tmp_path)
+    _write_pairs(data, pairs)
+    with pytest.raises(ValueError, match=msg):
+        prepare(data)
+
+
 def test_prepare_keeps_existing_labels(labelled):
     stats = prepare(labelled)
     assert stats["kept_labels"] == 10

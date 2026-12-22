@@ -18,3 +18,12 @@ data/calibration/resume_lines.csv
 data/calibration/*.xlsx
 data/calibration/labels_*.csv
 data/calibration/calibration_report.md
+
+# Resume photos (personal details; never commit)
+data/resume_photos/
+
+# v2 dataset: resumes and anything quoting them stay local
+data/v2/resumes/
+data/v2/resume_lines.csv
+data/v2/resume_sources.csv
+data/v2/*.xlsx
