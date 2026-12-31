@@ -54,6 +54,33 @@ Rules (fixed now so the choice of postings cannot be steered by the resumes):
 - Save the text to data/v2/jds/<id>.txt and record the board, query, URL and date
   in data/v2/jd_sources.csv.
 
+### Fixed searches (added 2026-12-31, before any search was run)
+
+Board: Indeed, `in.indeed.com` (India) and `ae.indeed.com` (UAE), in a private
+window, logged out, sorted by date. Personalised boards (LinkedIn, Naukri) are not
+used, because they rank postings by the searcher's own profile. All 10 searches
+are run on the same day.
+
+| slot | region | query                        | level check (skip if it fails) |
+|------|--------|------------------------------|--------------------------------|
+| fs1  | UAE    | senior full stack developer  | asks for 4+ yrs                |
+| fs2  | India  | full stack developer         | asks for 2-4 yrs               |
+| fs3  | India  | fresher full stack developer | asks for 0-1 yr                |
+| fs4  | UAE    | junior full stack developer  | asks for 0-2 yrs               |
+| be1  | UAE    | backend developer            | asks for 2-4 yrs               |
+| be2  | India  | backend developer intern     | intern or graduate role        |
+| ai1  | India  | AI engineer fresher          | asks for 0-2 yrs               |
+| ai2  | UAE    | junior AI engineer           | asks for 0-2 yrs               |
+| ds1  | India  | junior data analyst          | asks for 0-2 yrs               |
+| ds2  | UAE    | junior data scientist        | asks for 0-2 yrs               |
+
+Region is the location field on the board ("India", "United Arab Emirates").
+Take results in the order shown. A posting is eligible only if it is in English,
+has at least 8 requirement lines, passes the level check, is not a duplicate of
+a posting already taken, and is not a v1 or calibration posting. Every skipped
+posting is counted in `skipped_before_this` with its reason. Once a search has
+been run, its query is not changed.
+
 ## Pairs (data/v2/pairs.csv)
 
 | resume | fit 1 | fit 2 | stretch |
