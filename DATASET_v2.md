@@ -144,6 +144,38 @@ every slot, including those already filled (all filled slots already meet them).
    as Backend Developer Intern) and fails the title check, so be2 is searched
    again.
 
+### Amendment 3 (2026-12-31, before any v2 row is labelled): trimming postings
+
+The section-aware parser misses headings it does not know ("The work",
+"What you bring") and keeps pay, benefits and application questions when it
+finds none. v1 postings were trimmed to their requirement sections before
+labelling, so v2 postings are trimmed the same way, by this rule:
+
+1. The full description is extracted from the saved Indeed page (HTML only)
+   into `data/v2/jds_full/<id>.txt`, word for word. The page itself is kept
+   locally in `data/v2/raw_html/` (git-ignored).
+2. `data/v2/jds/<id>.txt` keeps only the lines under headings that name
+   **duties or requirements**: responsibilities, the work, requirements,
+   qualifications, skills (required, essential, technical, preferred, nice to
+   have, a plus), "what you bring/have", "what we are looking for",
+   communication or candidate requirements, the stack. It drops the title and
+   metadata lines, intro and "about" text, pay, benefits, "what you get",
+   engagement details, how to apply and application questions. Indeed's own
+   structured fields at the end of a page ("Education:", "Location:", "Ability
+   to commute/relocate:") count as metadata and are dropped. "About the role"
+   is dropped even when it contains a list (ds2).
+3. Kept lines are copied word for word. The headings themselves are removed,
+   so every remaining line of 3 or more words becomes one row (the same
+   3-word minimum as v1; shorter stack items such as "Node" are dropped).
+4. Eligibility lines (nationality, visa, location) are labelled only if they
+   sit inside a kept section (this refines Amendment 2, point 4).
+
+Result: rows per posting are fs1 25, fs2 24, fs3 33, fs4 11, be1 28, be2 11,
+ai1 11, ai2 13, ds1 10, ds2 37. Over the 27 pairs that is **540 rows**, more
+than the ~400 planned. All are kept: no cap is applied, because a cap chosen
+after seeing the postings would be a new choice made with the data in view.
+Region split ended 7 India / 3 UAE (fs4 and be1 fell back to India).
+
 ## Pairs (data/v2/pairs.csv)
 
 | resume | fit 1 | fit 2 | stretch |

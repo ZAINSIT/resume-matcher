@@ -1,0 +1,10 @@
+- Tally Data Extraction: Export daily, weekly, and monthly sales registers, party-wise ledger summaries, item-wise sales, and pending order reports from Tally Prime.
+- Target vs. Achievement Tracking: Build and update daily MS Excel dashboards tracking individual, territory-wise, and product-wise sales against monthly targets.
+- Actionable Insights for Sales: Identify inactive dealers, declining order trends, and fast- or slow-moving products, and share clear follow-up lists with sales executives.
+- Payment & Billing Monitoring: Track party-wise billing frequency and overdue payment trends to help the sales team prioritise healthy accounts.
+- Data Accuracy: Maintain clean, error-free Excel trackers and prepare weekly review summaries for management.
+- Education: Minimum Higher Secondary (HS / 12th Pass); graduates are also welcome to apply.
+- MS Excel (Mandatory): Hands-on working knowledge of Pivot Tables, VLOOKUP/XLOOKUP, SUMIF/COUNTIF, conditional formatting, sorting, filtering, and basic charts.
+- Tally Familiarity: Comfort navigating Tally Prime to filter and export sales and inventory data into Excel (deep accounting knowledge is not mandatory).
+- Analytical Thinking: Ability to spot gaps in numbers and explain them clearly to the sales team.
+- Communication: Working proficiency in Bengali, Hindi, and basic English for smooth internal coordination.

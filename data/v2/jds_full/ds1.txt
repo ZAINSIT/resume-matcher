@@ -1,0 +1,29 @@
+Company: Aradhya Kedia Distribution House Pvt. Ltd.
+Location: Andal, Paschim Bardhaman, West Bengal (On-site)
+Job Type: Full-Time
+Qualification: Higher Secondary (HS / 12th Pass) or above
+Experience: Freshers with strong Excel skills or 1–2 years in MIS / Sales Data Handling
+Salary: [Insert Monthly Salary Range, e.g., ₹12,000 – ₹18,000 per month, depending on skills]
+Role Overview
+Aradhya Kedia Distribution House Pvt. Ltd. is looking for a detail-oriented Sales Data Analyst based in Andal, West Bengal, to bridge the gap between our billing records and our field sales team. You will extract sales and party-wise data from Tally Prime, turn it into clear MS Excel reports, and give the sales team actionable insights to hit their monthly targets. Prior industry experience is not required—complete product knowledge training will be provided on the job.
+Key Responsibilities
+- Tally Data Extraction: Export daily, weekly, and monthly sales registers, party-wise ledger summaries, item-wise sales, and pending order reports from Tally Prime.
+- Target vs. Achievement Tracking: Build and update daily MS Excel dashboards tracking individual, territory-wise, and product-wise sales against monthly targets.
+- Actionable Insights for Sales: Identify inactive dealers, declining order trends, and fast- or slow-moving products, and share clear follow-up lists with sales executives.
+- Payment & Billing Monitoring: Track party-wise billing frequency and overdue payment trends to help the sales team prioritise healthy accounts.
+- Data Accuracy: Maintain clean, error-free Excel trackers and prepare weekly review summaries for management.
+Required Skills & Qualifications
+- Education: Minimum Higher Secondary (HS / 12th Pass); graduates are also welcome to apply.
+- MS Excel (Mandatory): Hands-on working knowledge of Pivot Tables, VLOOKUP/XLOOKUP, SUMIF/COUNTIF, conditional formatting, sorting, filtering, and basic charts.
+- Tally Familiarity: Comfort navigating Tally Prime to filter and export sales and inventory data into Excel (deep accounting knowledge is not mandatory).
+- Analytical Thinking: Ability to spot gaps in numbers and explain them clearly to the sales team.
+- Communication: Working proficiency in Bengali, Hindi, and basic English for smooth internal coordination.
+What We Offer
+- On-the-Job Training: Full training on our product portfolio—including sanitaryware, tiles, pipes, water tanks, pumps, cables, and PVC products—as well as our internal reporting format.
+- Growth Exposure: Direct collaboration with the sales leadership and management team.
+Pay: From ₹133,200.00 per year
+Benefits:
+- Cell phone reimbursement
+- Internet reimbursement
+- Provident Fund
+Work Location: In person

@@ -1,0 +1,56 @@
+Full Stack Flutter Developer – Fresher
+Company: INNOMATRICS TECHNOLOGIES
+Job Location: BTM Layout 2nd Stage, Bengaluru, Karnataka
+Experience: Fresher (0–1 Year)
+Employment Type: Full-Time
+Work Mode: Work from Office (WFO)
+Job Overview
+INNOMATRICS TECHNOLOGIES is looking for a technically skilled and enthusiastic Full Stack Flutter Developer (Fresher) with a good understanding of mobile and web application development.
+The ideal candidate should have knowledge of Flutter, Node.js, Express.js, React.js and Next.js, along with a good understanding of backend development, databases and software architecture.
+We are looking for someone who can understand client requirements, analyse project workflows, contribute to technical planning and execute development tasks effectively. The candidate should also be comfortable communicating directly with clients over calls, understanding their requirements and providing development updates throughout the project.
+This is a full-time, work-from-office position at our BTM Layout 2nd Stage, Bengaluru office. Candidates currently residing in Bengaluru will be preferred.
+Required Technical Skills
+- Mobile App Development: Flutter Framework (Dart).
+- Backend Development: Node.js and Express.js.
+- Frontend Development: React.js and Next.js.
+- Database: Good understanding of databases, preferably MongoDB.
+- Software Architecture: Understanding of both Monolithic and Microservices architectures.
+- API Development: REST API development, integration and backend connectivity.
+- Development Practices: Debugging, testing, troubleshooting and code optimisation.
+Roles & Responsibilities
+- Understand client requirements and translate them into technical development tasks.
+- Analyse project requirements, workflows and functionalities before starting development.
+- Develop and maintain mobile applications using Flutter.
+- Develop backend services and APIs using Node.js and Express.js.
+- Work on web application development using React.js and Next.js.
+- Understand and contribute to projects following Monolithic and Microservices architectures.
+- Integrate APIs, databases and third-party services into applications.
+- Communicate directly with clients over calls to understand requirements, clarify doubts and provide development updates.
+- Coordinate with the internal team to ensure timely project execution.
+- Identify bugs, troubleshoot issues and maintain application performance.
+- Take ownership of assigned modules and ensure proper execution from development to delivery.
+Communication Requirements
+- Must be proficient in at least two of the following languages: Kannada, Hindi and English.
+- Should have good verbal communication and client-handling abilities.
+- Must be comfortable attending client calls during the development process.
+- Should be capable of explaining technical progress and understanding client feedback.
+Candidate Requirements
+- Freshers with strong technical knowledge and practical development skills are encouraged to apply.
+- Must have a good understanding of Flutter, Node.js, Express.js, React.js and Next.js.
+- Should have hands-on project experience through academic, personal or internship projects.
+- Must possess logical thinking, problem-solving and analytical skills.
+- Should be a quick learner with the ability to understand new technologies and project requirements.
+- Must be responsible, proactive and capable of working independently when required.
+- Candidates must have their own laptop and be willing to use it for development work at the office.
+- Must be willing to work full-time from our Bengaluru office.
+What We Are Looking For
+We are not looking for someone with only theoretical knowledge. We are looking for a developer who can understand a project, communicate with clients, identify technical requirements and actively contribute to building and delivering complete applications.
+Candidates with the ability to take responsibility, understand real-world business requirements and execute projects with minimal supervision will be preferred.
+If you have strong technical fundamentals, practical development skills and the confidence to handle real-world projects, we encourage you to apply.
+Work Location: BTM Layout 2nd Stage, Bengaluru, Karnataka.
+Work Mode: Full-Time, Work from Office (WFO).
+Laptop Requirement: Candidates must bring and work on their own laptop.
+Pay: ₹10,000.00 per month
+Benefits:
+- Flexible schedule
+Work Location: In person

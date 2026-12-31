@@ -1,0 +1,11 @@
+- Build and maintain features across our React/TanStack, Next.js and Astro frontend and Nest.js backend services.
+- Write clean, testable code and participate in code reviews to learn and improve.
+- Collaborate with product and design to ship features end-to-end — from API contract to UI.
+- Debug production issues and trace failures across the frontend/backend boundary.
+- Learn to own small services or modules with increasing autonomy over time.
+- 1 year of professional experience shipping code in production (or equivalent depth from internships + side projects).
+- Solid JavaScript/TypeScript fundamentals — you know how closures, async/await, and the event loop actually work.
+- Experience with React and an understanding of component lifecycle, hooks, and state management.
+- Basic backend literacy — REST APIs, SQL/NoSQL databases, and how HTTP actually works.
+- Ability to read error traces, reproduce bugs methodically, and ask sharp questions.
+- Bias toward clarity and maintainability over cleverness.

@@ -1,0 +1,29 @@
+We are looking for a Senior Full Stack Engineer with 6+ years of experience building scalable enterprise applications across frontend, backend, cloud, and DevOps. The ideal candidate is a hands-on technical leader with strong expertise in Node.js, React, and experience developing high-performance backend services using Golang. You will design, develop, deploy, and maintain modern web applications while collaborating with product, infrastructure, and business teams.
+Responsibilities
+- Design and develop scalable backend services using Node.js, Golang and modern frameworks.
+- Build responsive web applications using React and TypeScript.
+- Experience developing high-performance backend services using Golang.
+- Design and consume REST APIs and event-driven integrations.
+- Architect scalable solutions following clean architecture and modular design principles.
+- Build and maintain CI/CD pipelines using Azure DevOps or GitHub Actions.
+- Deploy and manage applications on Azure using Docker and Kubernetes (AKS).
+- Implement monitoring, logging, performance optimization, and production troubleshooting.
+- Work closely with product owners, designers, and developers to deliver business solutions.
+- Perform code reviews, mentor team members, and promote engineering best practices.
+- Produce technical documentation and participate in architecture discussions.
+Requirements
+- 8+ years of software development experience.
+- Strong expertise in Node.js, JavaScript, and TypeScript.
+- Hands-on experience with Golang for building scalable backend services is highly desirable.
+- Strong experience with React and modern frontend development.
+- Experience designing REST APIs and integrating enterprise systems.
+- Solid understanding of SQL and NoSQL databases.
+- Experience with Docker, Kubernetes, and Azure cloud services.
+- Experience building CI/CD pipelines using Azure DevOps or GitHub Actions.
+- Knowledge of authentication, security, and application performance.
+- Familiarity with Agile development and Git workflows.
+- Strong problem-solving, communication, and technical leadership skills.
+Preferred Qualifications
+- Experience with microservices and event-driven architecture.
+- Experience with Azure services and cloud-native application design.
+- Experience with monitoring tools such as Azure Monitor.

@@ -6,3 +6,6 @@ ai1,in.indeed.com,AI engineer fresher,https://in.indeed.com/viewjob?jk=dc0045174
 ai2,ae.indeed.com,junior AI engineer,https://ae.indeed.com/viewjob?jk=b5acfe9ea184444f,2026-12-31,21
 ds1,in.indeed.com,junior data analyst,https://in.indeed.com/viewjob?jk=af9eced281a3bced,2026-12-31,37 (mostly title; Gathern 2+ yrs; BAS freshers-5 yrs; Nainani <8 lines)
 ds2,ae.indeed.com,junior data scientist,https://ae.indeed.com/viewjob?jk=76e50760f765f97b,2026-12-31,14 (title; Bespoke <8 lines; Genius no years; Masdar 1-3; IBS 5-8; Cobblestone no years)
+fs4,in.indeed.com,junior full stack developer,https://in.indeed.com/viewjob?jk=46d4cf8449647e56,2026-12-31,fallback stage 3 (UAE results 31-50 none; UAE 'full stack developer' 45 listed none; India: 3-4/5/3-7/4+ yrs and 1 fresher <8 lines + title skips)
+be1,in.indeed.com,backend developer,https://in.indeed.com/viewjob?jk=2f714ef36b426596,2026-12-31,fallback stage 2 (UAE results 31-50 none; India: 3-7/2+/4-6/3-6/3+/senior/no years/fresher + title skips)
+be2,in.indeed.com,backend developer intern,https://in.indeed.com/viewjob?jk=f31fba5ffa8e08c5,2026-12-31,18 (all title: no 'backend')

@@ -1,0 +1,54 @@
+Job Opportunity – Java Full Stack Developer (Freelancer)
+Company: Vedha TechSphere Solutions (VTS)
+Job Title: Java Full Stack Developer
+Experience: 2–3 Years
+Work Location: Salem, Tamil Nadu
+Work Mode: Hybrid
+Engagement Type: Freelance / Project-Based
+Qualification: Any Degree (Relevant technical skills and experience are essential)
+About the Role
+Vedha TechSphere Solutions is looking for a skilled and enthusiastic Java Full Stack Developer with 2–3 years of practical experience to join our project team on a freelance basis.
+The selected candidate will be involved in software development projects for business organisations and technical training programmes for engineering and other educational institutions.
+Key Responsibilities
+- Design, develop, test and maintain web-based software applications.
+- Develop front-end and back-end components using Java Full Stack technologies.
+- Work with databases, APIs and third-party integrations.
+- Understand client requirements and convert them into functional software solutions.
+- Participate in end-to-end software development and project delivery.
+- Troubleshoot, debug and improve application performance.
+- Deliver technical training, practical sessions and hands-on workshops for college students.
+- Guide students in mini-projects, major projects and industry-oriented applications.
+- Collaborate with the VTS technical team to execute business and academic projects.
+Required Technical Skills
+- Core Java and Advanced Java.
+- Spring Boot and Spring Framework.
+- Hibernate / JPA.
+- HTML5, CSS3 and JavaScript.
+- React.js or Angular.
+- RESTful API development and integration.
+- MySQL / PostgreSQL.
+- Git and GitHub.
+- Basic knowledge of software development life cycle (SDLC).
+Essential Skills
+- Good problem-solving and analytical skills.
+- Strong practical software development knowledge.
+- Fluent English communication skills.
+- Ability to explain technical concepts clearly.
+- Interest in both software development and technical training.
+- Ability to work independently and coordinate with the VTS team.
+Engagement Details
+- Freelance, project-based engagement.
+- Hybrid working arrangement.
+- Work assignments based on project requirements.
+- Opportunities to work on real-time business software development projects.
+- Opportunities to conduct technical training programmes in colleges.
+How to Apply
+Interested candidates may share their updated resume along with details of their technical skills, project experience and expected freelance remuneration.
+Contact: Vedha TechSphere Solutions
+Website: https://vedhatechspheresolutions.in
+Email: info@vedhatechspheresolutions.in
+Pay: ₹240,000.00 - ₹300,000.00 per year
+Benefits:
+- Flexible schedule
+- Work from home
+Work Location: Hybrid remote in Salem, Tamil Nadu

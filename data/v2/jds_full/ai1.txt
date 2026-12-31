@@ -1,0 +1,29 @@
+₹8L to ₹10L a year. Freshers welcome, up to 2 years. A remote entry-level AI job: improve the prompts behind Rezifi's resume tailor and apply copilot, and build the tests that show each change works.
+Not this one? Over 12,000 fresher jobs in India at other companies, each confirmed in the last 3 days.
+The work
+- Improve how the tailor rewrites a resume, with every fact kept true.
+- Help the apply copilot answer forms it has never met.
+- Build test sets, and run them on every prompt change.
+- Read outputs one by one, and find the cause of each mistake.
+What you bring
+- One project of your own in Python or TypeScript.
+- Something you made that calls an LLM API, however small.
+- The patience to read outputs yourself, not just a score.
+- Plain, clear writing. Most of a prompt is exactly that.
+Nice to have
+- Tool use or structured outputs
+- Browser automation
+- Real users on something you built
+- Daily use of AI coding tools
+About this job
+Rezifi runs on large language models. They fit a person's own resume to a job and answer the questions on an application form, so when the AI gets better, somebody's application does too.
+You will write and test prompts, build the test sets a change must pass, and read real outputs to see where it still goes wrong. Freshers can apply, and so can anyone with up to two years of experience.
+This job is fully remote. You can work from anywhere in India.
+The stack
+- TypeScript
+- Node
+- LLM APIs
+- Evals
+- Playwright
+- Postgres
+Posted 29 Dec 2026

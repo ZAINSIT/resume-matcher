@@ -1,0 +1,11 @@
+- Develop backend applications using Python, FastAPI or Node.js.
+- Build AI agents using LangChain, LangGraph or CrewAI.
+- Integrate LLMs such as GPT, Gemini and open-source models.
+- Develop REST APIs and database-driven applications.
+- Work on agent memory, tool calling and multi-agent workflows.
+- Test, debug and optimise AI-powered applications.
+- Basic knowledge of Python or JavaScript.
+- Understanding of APIs, databases and backend development.
+- Familiarity with LLMs, prompt engineering or AI frameworks.
+- Good problem-solving and debugging skills.
+- Strong interest in Agentic AI and practical product development.

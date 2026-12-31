@@ -1,0 +1,24 @@
+- Design, develop, test and maintain web-based software applications.
+- Develop front-end and back-end components using Java Full Stack technologies.
+- Work with databases, APIs and third-party integrations.
+- Understand client requirements and convert them into functional software solutions.
+- Participate in end-to-end software development and project delivery.
+- Troubleshoot, debug and improve application performance.
+- Deliver technical training, practical sessions and hands-on workshops for college students.
+- Guide students in mini-projects, major projects and industry-oriented applications.
+- Collaborate with the VTS technical team to execute business and academic projects.
+- Core Java and Advanced Java.
+- Spring Boot and Spring Framework.
+- Hibernate / JPA.
+- HTML5, CSS3 and JavaScript.
+- React.js or Angular.
+- RESTful API development and integration.
+- MySQL / PostgreSQL.
+- Git and GitHub.
+- Basic knowledge of software development life cycle (SDLC).
+- Good problem-solving and analytical skills.
+- Strong practical software development knowledge.
+- Fluent English communication skills.
+- Ability to explain technical concepts clearly.
+- Interest in both software development and technical training.
+- Ability to work independently and coordinate with the VTS team.

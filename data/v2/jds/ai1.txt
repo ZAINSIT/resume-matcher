@@ -1,0 +1,18 @@
+- Improve how the tailor rewrites a resume, with every fact kept true.
+- Help the apply copilot answer forms it has never met.
+- Build test sets, and run them on every prompt change.
+- Read outputs one by one, and find the cause of each mistake.
+- One project of your own in Python or TypeScript.
+- Something you made that calls an LLM API, however small.
+- The patience to read outputs yourself, not just a score.
+- Plain, clear writing. Most of a prompt is exactly that.
+- Tool use or structured outputs
+- Browser automation
+- Real users on something you built
+- Daily use of AI coding tools
+- TypeScript
+- Node
+- LLM APIs
+- Evals
+- Playwright
+- Postgres

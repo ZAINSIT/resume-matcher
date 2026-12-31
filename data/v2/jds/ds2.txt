@@ -1,0 +1,39 @@
+- Define problems and measurement
+- Translate product or business questions into testable hypotheses and clear success metrics.
+- Build and maintain metric definitions and analysis templates so decisions are consistent and repeatable.
+- Experimentation and causal thinking
+- Design, analyze, and interpret A/B tests (and quasi-experiments when randomization is not possible).
+- Partner with product and engineering to ensure correct tracking, guardrails, and experiment quality.
+- Modeling for decisions (practical ML)
+- Build baseline predictive and segmentation models (for example, churn propensity, risk signals, customer clustering) with clear evaluation and limitations.
+- Focus on models that are actionable: who will use them, when, and what decision they change.
+- Applied AI (LLMs) for analytics and decisioning
+- Prototype small, safe LLM use cases that improve how teams explore data (for example, natural-language Q&A over a curated dataset, summarizing experiment results, or generating investigation checklists).
+- Help define evaluation and validation approaches for AI-assisted outputs (sanity checks, golden queries, offline test sets, and human review loops).
+- Partner with platform and security stakeholders to ensure AI workflows are permissioned correctly and avoid leaking sensitive data.
+- Analytics that ships
+- Create reusable, well-documented analysis assets: datasets, feature tables, notebooks, dashboards, and simple services or jobs.
+- Collaborate with data engineering to productionize reliable pipelines where needed.
+- Data quality and reliability
+- Validate data inputs, monitor key metrics, and investigate anomalies.
+- Document assumptions and build sanity checks so analyses and models are trustworthy.
+- Responsible use of AI tools
+- Use AI to accelerate coding, documentation, and exploration.
+- Validate AI outputs, protect sensitive data, and follow safe data handling practices.
+- Fresh graduate or < 1 year of relevant experience (internships, capstone projects, or part-time roles count).
+- Strong SQL fundamentals (joins, aggregations, window functions).
+- One programming language for data (preferably Python) with basic skills in:
+- Data manipulation (tables/dataframes)
+- Statistics fundamentals (distributions, sampling intuition, confidence basics)
+- Basic modeling (regression/classification basics and evaluation intuition)
+- Strong analytical thinking:
+- Ability to define a problem, validate data, and explain results clearly.
+- Strong attention to detail and commitment to accurate, reliable outputs.
+- Ability to work effectively in a team-oriented environment.
+- Exposure to experimentation platforms or frameworks (for example Statsig, Optimizely, internal experimentation tooling).
+- Familiarity with modern analytics stacks (dbt, BigQuery, Snowflake, Looker, PowerBI, Tableau) through coursework or projects.
+- Exposure to ML tooling (scikit-learn, notebooks, basic MLOps concepts) and version control (Git).
+- Familiarity with LLM concepts (prompting basics, retrieval/RAG intuition, and evaluation approaches) through coursework or side projects.
+- Understanding of product analytics concepts (funnels, cohorts, retention) and causal pitfalls (selection bias, confounding).
+- Experience creating AI-ready data assets (clean semantic layers, metric definitions, data contracts, documentation, and sanity-check checklists).
+- Knowledge of responsible data handling (PII basics, access controls, safe sharing).

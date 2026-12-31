@@ -1,0 +1,41 @@
+Dubai, UAE (hybrid) · 3-month internship · Unpaid, hands-on and project-based
+innopalm builds AI-powered software, SaaS platforms and apps for UAE enterprises, founders and consultancies. As an AI Engineering Intern, you work with our engineers on SaaS products from research to launch: researching the problem, building AI features together, and helping get them into users' hands.
+This is not a course. You work on real products from day one, side by side with our engineers. You learn by doing, take on more as you grow, and get your work reviewed along the way.
+The work
+- Research SaaS opportunities: study the market, competitors and the problem worth solving.
+- Help build AI features with the team: LLM tool calls, retrieval (RAG) and structured outputs.
+- Help prototype document pipelines: OCR, extraction and classification.
+- Test and measure output quality, compare models and prompts, and improve what you ship.
+- Support launches and improve the product based on real user feedback.
+You have
+- A degree in progress or recently completed in Computer Science, AI, Data Science or a related field.
+- Good Python, and at least one LLM or ML project you worked on, from university or your own time.
+- Hands-on use of an LLM API (OpenAI, Anthropic, Gemini or open-source models).
+- A working understanding of embeddings, vector search or model training.
+- Self-drive: you research, test ideas quickly and solve problems before asking.
+A plus
+- LangChain, LangGraph, LlamaIndex or a similar framework.
+- FastAPI, PostgreSQL or a vector database.
+- Arabic, or experience with Arabic text and OCR.
+What you get
+- Real experience on live AI products you helped research, build and launch.
+- Code reviews and guidance from engineers who have delivered for government and Big Four clients.
+- Exposure to the full SaaS lifecycle, from idea and research to build, launch and distribution.
+- A certificate of completion, plus a reference letter and LinkedIn recommendation for strong performers.
+- First consideration for paid roles at innopalm as the team grows.
+- A flexible hybrid schedule.
+About this internship
+This is an unpaid, full-time internship for 3 months. It is open to university students and recent graduates based in the UAE with a valid residence visa.
+How to apply
+Apply here on Indeed with your CV and answer the screening questions, including the link to your work. We contact shortlisted applicants for a short task and an interview. Your CV is used only to assess you for this role and is never shared outside innopalm.
+Application Question(s):
+- Do you currently hold a valid UAE residence visa that innopalm would not need to sponsor?
+- Share a link to an AI or machine learning project you built, such as a GitHub repository or a live demo.
+- Which AI model APIs have you used in your own code? For example OpenAI, Anthropic Claude, Google Gemini or open-source models.
+- In 3 to 4 lines, what did you build, and how did you check that its answers were correct?
+- How would you rate your Python, from 1 (beginner) to 5 (expert)?
+- What languages do you speak?
+- What is the earliest date you can start?
+- Can you commit to 3 months full-time, with hybrid days at the Dubai office?
+- Which emirate do you live in?
+Work Location: Hybrid remote in Dubai

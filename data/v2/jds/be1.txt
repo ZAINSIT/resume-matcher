@@ -1,0 +1,28 @@
+- Design, develop, and maintain RESTful APIs using Python and FastAPI.
+- Develop and maintain backend services for modules such as orders, shipping, billing, and inventory.
+- Write clean, scalable, and maintainable service-layer code.
+- Design, manage, and optimize MySQL databases and queries.
+- Handle operational and reporting data efficiently.
+- Ensure data accuracy, consistency, and performance.
+- Integrate third-party platforms such as logistics providers, marketplaces, and accounting systems.
+- Implement API authentication mechanisms, including OAuth and API keys.
+- Troubleshoot API failures, webhook issues, and data synchronization problems.
+- Develop and maintain scheduled jobs, cron jobs, and asynchronous workflows.
+- Automate processes related to inventory synchronization, tracking updates, and billing calculations.
+- Ensure the reliability and efficiency of recurring background processes.
+- Investigate and resolve issues across APIs, databases, and backend services.
+- Analyze application logs, identify root causes, and implement appropriate fixes.
+- Ensure system performance, reliability, scalability, and smooth production operations.
+- Strong proficiency in Python with 2–3 years of practical experience.
+- Hands-on experience with FastAPI and REST API development.
+- Advanced knowledge of MySQL, SQL queries, and query optimization.
+- Experience in developing and integrating third-party APIs.
+- Good understanding of API authentication, OAuth, and API keys.
+- Strong debugging, analytical, and problem-solving skills.
+- Proficiency in Git, including branching strategies and pull request workflows.
+- Familiarity with Redis for caching and queue management.
+- Basic knowledge of AWS services such as S3, RDS, ECS, and EC2.
+- Experience working with Docker and container management.
+- Exposure to e-commerce platforms such as Shopify, Amazon, or NetSuite.
+- Experience with logistics, shipping, inventory management, or accounting platforms such as QuickBooks.
+- Familiarity with GitHub Actions and AWS CloudWatch.

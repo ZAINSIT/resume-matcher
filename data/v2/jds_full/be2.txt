@@ -1,0 +1,45 @@
+Important Notice:
+This is strictly an on-site internship. Remote work is not available. We work on confidential R&D projects related to the refinery and industrial sectors. Physical presence at our Jagatpur, Cuttack facility is mandatory.
+Apply: Send your CV to human@bariflolabs.com
+Contact: 9777681033
+READ THE JOB DETAILS CAREFULLY BEFORE APPLYING.
+Company: Bariflo Cybernetics Private Limited
+Location: Jagatpur Industrial Area, Cuttack, Odisha
+Duration: 6 Months
+Work Mode: Full-Time, On-Site
+About the Role
+We are looking for an enthusiastic Agentic AI Intern to work on AI-powered backend systems, autonomous agents and intelligent automation solutions as part of our R&D and product development team.
+Key Responsibilities
+- Develop backend applications using Python, FastAPI or Node.js.
+- Build AI agents using LangChain, LangGraph or CrewAI.
+- Integrate LLMs such as GPT, Gemini and open-source models.
+- Develop REST APIs and database-driven applications.
+- Work on agent memory, tool calling and multi-agent workflows.
+- Test, debug and optimise AI-powered applications.
+Required Skills
+- Basic knowledge of Python or JavaScript.
+- Understanding of APIs, databases and backend development.
+- Familiarity with LLMs, prompt engineering or AI frameworks.
+- Good problem-solving and debugging skills.
+- Strong interest in Agentic AI and practical product development.
+Internship Benefits
+- Hands-on experience in live R&D projects.
+- Practical exposure to Agentic AI and backend technologies.
+- Live project certificate upon successful completion.
+- Opportunity for full-time employment based on performance.
+Pay: ₹4,000.00 - ₹5,000.00 per month
+Benefits:
+- Flexible schedule
+Ability to commute/relocate:
+- Jagatpur, Odisha: Reliably commute or planning to relocate before starting work (Required)
+Application Question(s):
+- Any prior experience as backend developer? If yes what is your stipend/ salary?
+- What is the difference between Generative AI and Agentic AI?
+- WHAT EXCITE YOU AS BACKEND DEVELOPER? WHY YOU WANT TO BUILD YOUR CAREER IN IT?
+- ANY INTERNSHIP EXPERIENCE? WHAT WAS YOUR STIPEND?
+- HAVE YOU EVER WORK IN A DEEP TECH STARTUP?
+Education:
+- Bachelor's (Required)
+Location:
+- Jagatpur, Odisha (Preferred)
+Work Location: In person
