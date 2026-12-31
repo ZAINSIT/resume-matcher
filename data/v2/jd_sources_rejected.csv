@@ -1,0 +1,5 @@
+slot,url,title,date_collected,skipped_before_this,reason
+fs4,https://ae.indeed.com/viewjob?jk=4b32846c1e45bbfc,Application Developer (THINKERSTEPS),2026-12-31,11,title check (Amendment 1)
+be1,https://ae.indeed.com/viewjob?jk=1190cb173993a448,Software Tester (THINKERSTEPS),2026-12-31,1,title check (Amendment 1)
+ds1,https://in.indeed.com/viewjob?jk=36a66ea18a1026f7,Annotation Analyst,2026-12-31,2,title check (Amendment 1)
+ds2,https://ae.indeed.com/viewjob?jk=b735198d4cb4649c,Junior Data Analyst - Finance (Dicetek LLC),2026-12-31,0,title check (Amendment 1)

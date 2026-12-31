@@ -1,1 +1,7 @@
 id,board,query,url,date_collected,skipped_before_this
+fs1,ae.indeed.com,senior full stack developer,https://ae.indeed.com/viewjob?jk=071e8dd44ee2df10,2026-12-31,6
+fs2,in.indeed.com,full stack developer,https://in.indeed.com/viewjob?jk=7c187052ac025e3c,2026-12-31,0
+fs3,in.indeed.com,fresher full stack developer,https://in.indeed.com/viewjob?jk=354f9b860720fce8,2026-12-31,13 (mostly no years stated)
+be2,in.indeed.com,backend developer intern,https://in.indeed.com/viewjob?jk=48e5b62837e048a1,2026-12-31,0
+ai1,in.indeed.com,AI engineer fresher,https://in.indeed.com/viewjob?jk=dc004517448789be,2026-12-31,8
+ai2,ae.indeed.com,junior AI engineer,https://ae.indeed.com/viewjob?jk=b5acfe9ea184444f,2026-12-31,21

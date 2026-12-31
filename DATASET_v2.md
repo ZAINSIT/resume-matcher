@@ -81,6 +81,49 @@ a posting already taken, and is not a v1 or calibration posting. Every skipped
 posting is counted in `skipped_before_this` with its reason. Once a search has
 been run, its query is not changed.
 
+### Amendment 1 (2026-12-31, after the first search run, before any re-search)
+
+The first run (Indeed, 2026-12-31) followed the rules above exactly, and four slots
+got a posting for a different job: be1 a Software Tester, ds1 an Annotation
+Analyst, ds2 a Data Analyst (for the data-scientist slot), fs4 an Application
+Developer. The rules had no title check. Two rules are added and applied to
+**all 10 slots the same way**, not only to the four that looked wrong:
+
+1. **Title check.** The job title must contain the role term of its slot:
+   fs = "full stack" / "full-stack" / "fullstack"; be = "backend" / "back-end" /
+   "back end"; ai = "AI" or "machine learning" / "ML"; ds1 = "data analyst";
+   ds2 = "data scientist". Extra words in the title are allowed
+   ("Java Full Stack Developer", "Junior Data Analyst - Finance").
+2. **Level check when no years are stated.** "Intern", "fresher", "graduate" or
+   "trainee" in the title or text counts as 0-1 yr. "Junior" counts as 0-2 yrs.
+   "Senior" counts as 4+ yrs. A posting with no years and none of these words
+   fails the level check. (This is how the first run had already been done.)
+
+Result of applying them to the first run:
+
+| slot | first-run posting | title check | outcome |
+|------|-------------------|-------------|---------|
+| fs1 | Senior Full Stack Engineer (Abu Dhabi, 6+ yrs) | pass | kept |
+| fs2 | Java Full Stack Developer (Bengaluru, 2-3 yrs) | pass | kept |
+| fs3 | Full Stack Flutter Developer Fresher (Vapi, 0-1 yr) | pass | kept |
+| fs4 | Application Developer (Abu Dhabi) | fail | re-search |
+| be1 | Software Tester (Abu Dhabi) | fail | re-search |
+| be2 | Backend Developer Intern (Vapi) | pass | kept |
+| ai1 | AI Engineer Fresher (Gurugram) | pass | kept |
+| ai2 | AI Engineering Intern (Dubai) | pass | kept |
+| ds1 | Annotation Analyst (Gandhinagar) | fail | re-search |
+| ds2 | Junior Data Analyst - Finance (Abu Dhabi) | fail | re-search |
+
+Re-search: same board, region, query and sort, run again from the top of the
+results, taking the first posting that passes every rule including these two.
+Rejected first-run URLs are kept in data/v2/jd_sources_rejected.csv.
+
+**Fallback (fixed now, before re-searching):** if a slot has no eligible
+posting in the first 50 results, run the query again without its level word
+("junior", "fresher", "senior", "intern") and keep the level check. If that also
+finds nothing in 50 results, the slot moves to the other region with the same query,
+and the swap is reported.
+
 ## Pairs (data/v2/pairs.csv)
 
 | resume | fit 1 | fit 2 | stretch |
