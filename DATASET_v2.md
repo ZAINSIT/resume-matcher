@@ -124,6 +124,26 @@ posting in the first 50 results, run the query again without its level word
 finds nothing in 50 results, the slot moves to the other region with the same query,
 and the swap is reported.
 
+### Amendment 2 (2026-12-31, during the re-search, before fs4/be1/be2 are filled)
+
+Written down because the re-search needed these judgments. They are applied to
+every slot, including those already filled (all filled slots already meet them).
+
+1. **Level means the posting's whole stated range sits inside the slot's range.**
+   "Freshers or 1-2 years" fits 0-2. "Freshers to 5 years", "1-3 years" and
+   "2+ years" do not fit 0-2. "8+ years" fits 4+.
+2. **50 results means the first 50 listed in date order**, counting every
+   result, even ones skipped on title alone. A repeated page does not count
+   twice.
+3. **Requirement text must be copied word for word** from the posting.
+   Paraphrased or summarised lists are not used.
+4. **Eligibility lines (nationality, visa, location) do not disqualify a
+   posting.** They stay in the text and are labelled under GUIDELINES_v2 like
+   any other requirement. (This affects ds2, a programme for UAE nationals.)
+5. be2's first-run posting is titled **PHP Laravel Intern** (first reported
+   as Backend Developer Intern) and fails the title check, so be2 is searched
+   again.
+
 ## Pairs (data/v2/pairs.csv)
 
 | resume | fit 1 | fit 2 | stretch |
